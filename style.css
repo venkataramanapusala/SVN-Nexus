@@ -1138,3 +1138,24 @@ p { text-wrap: pretty; }
   color: var(--muted);
 }
 .stack-label + .logo-row { margin-top: var(--s-3); }
+
+/* Interactive 3D hero canvas (assets/hero3d.js) */
+.hero-canvas {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .9s var(--ease);
+}
+.hero-visual.is-3d .hero-canvas { opacity: 1; }
+.hero-visual.is-3d .hero-device { opacity: 0; transition: opacity .9s var(--ease); transform: none; }
+.hero-visual .float-card { z-index: 2; }
+
+/* Phones and no-WebGL: gentle float on the static render */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visual:not(.is-3d) .hero-device { animation: device-float 7s ease-in-out infinite; }
+}
+@keyframes device-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(-0.6deg); }
+}
