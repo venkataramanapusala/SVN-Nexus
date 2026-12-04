@@ -25,7 +25,20 @@ const MIME_TYPES = {
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.woff2': 'font/woff2',
+  '.xml': 'application/xml; charset=UTF-8',
+  '.txt': 'text/plain; charset=UTF-8',
+  '.webmanifest': 'application/manifest+json',
 };
+
+// Long-lived caching for static assets; HTML always revalidates so updates show immediately.
+function cacheHeader(ext) {
+  if (ext === '.html') return 'no-cache';
+  if (ext === '.xml' || ext === '.txt') return 'public, max-age=3600';
+  return 'public, max-age=604800';
+}
 
 const server = http.createServer((req, res) => {
   const requestedPath = decodeURIComponent(req.url.split('?')[0]);
@@ -53,7 +66,12 @@ const server = http.createServer((req, res) => {
         res.end('Internal Server Error');
         return;
       }
-      res.writeHead(200, { 'Content-Type': contentType });
+      res.writeHead(200, {
+        'Content-Type': contentType,
+        'Cache-Control': cacheHeader(ext),
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      });
       res.end(content);
     });
   });

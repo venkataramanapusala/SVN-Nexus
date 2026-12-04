@@ -1,391 +1,278 @@
-/**
- * SVN Nexus Private Limited — Main JavaScript
- * Features: sticky nav, mobile menu, scroll reveal, active links, form validation, back-to-top
- */
+/* ==========================================================================
+   SVN Nexus — Site behaviour (vanilla JS, no dependencies)
+   ========================================================================== */
+(() => {
+  'use strict';
 
-'use strict';
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ============================================================
-   UTILITY: Query Selector Helpers
-   ============================================================ */
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
+  /* ---------- Footer year & "now booking" quarter ---------- */
+  const now = new Date();
+  const yearEl = $('#year');
+  if (yearEl) yearEl.textContent = String(now.getFullYear());
 
-/* ============================================================
-   DOM REFERENCES
-   ============================================================ */
-const navbar      = $('#navbar');
-const hamburger   = $('#hamburger');
-const navLinks    = $('#navLinks');
-const navLinkList = $$('.nav-link');
-const backToTop   = $('#backToTop');
-const contactForm = $('#contactForm');
-const formSuccess = $('#formSuccess');
-const yearSpan    = $('#year');
-
-/* ============================================================
-   DYNAMIC YEAR IN FOOTER
-   ============================================================ */
-if (yearSpan) {
-  yearSpan.textContent = new Date().getFullYear();
-}
-
-/* ============================================================
-   STICKY NAVBAR — add shadow on scroll
-   ============================================================ */
-function handleNavbarScroll() {
-  if (window.scrollY > 10) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
+  const nextQ = $('[data-next-quarter]');
+  if (nextQ) {
+    const q = Math.floor(now.getMonth() / 3) + 1;          // current quarter 1–4
+    const nq = q === 4 ? 1 : q + 1;
+    const ny = q === 4 ? now.getFullYear() + 1 : now.getFullYear();
+    nextQ.textContent = `Q${nq} ${ny}`;
   }
-}
-window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-handleNavbarScroll(); // run on load
 
-/* ============================================================
-   MOBILE HAMBURGER MENU — toggle open/close
-   ============================================================ */
-function toggleMenu(forceClose = false) {
-  const isOpen = navLinks.classList.contains('open');
-  if (forceClose || isOpen) {
-    navLinks.classList.remove('open');
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  } else {
-    navLinks.classList.add('open');
-    hamburger.classList.add('open');
-    hamburger.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+  /* ---------- Header: switch to light style once past the dark hero ---------- */
+  const header = $('.site-header');
+  const hero = $('.hero');
+  const cta = $('.cta-section');
+
+  const updateHeader = () => {
+    if (!header) return;
+    const h = header.offsetHeight;
+    const y = window.scrollY;
+    const overDark = (el) => {
+      if (!el) return false;
+      const top = el.offsetTop - h;
+      return y >= top && y < top + el.offsetHeight;
+    };
+    const onDark = (hero && y < hero.offsetTop + hero.offsetHeight - h) || overDark(cta);
+    header.classList.toggle('is-light', !onDark);
+  };
+
+  /* ---------- Mobile menu ---------- */
+  const toggle = $('#menuToggle');
+  const nav = $('#primaryNav');
+
+  const setMenu = (open) => {
+    if (!toggle || !nav) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    nav.classList.toggle('is-open', open);
+    if (open) header.classList.add('is-light'); else updateHeader();
+  };
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    $$('a', nav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+    });
+    window.matchMedia('(min-width: 900px)').addEventListener('change', (mq) => { if (mq.matches) setMenu(false); });
   }
-}
 
-if (hamburger) {
-  hamburger.addEventListener('click', () => toggleMenu());
-}
+  /* ---------- Active nav link (scroll spy) ---------- */
+  const navLinks = $$('.primary-nav a[href^="#"]:not(.btn)');
+  const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
 
-// Close menu when a nav link is clicked
-navLinkList.forEach((link) => {
-  link.addEventListener('click', () => toggleMenu(true));
-});
+  const updateActive = () => {
+    const mark = window.scrollY + window.innerHeight * 0.35;
+    let current = null;
+    sections.forEach((s) => { if (s.offsetTop <= mark) current = s; });
+    navLinks.forEach((a) => {
+      const active = current && a.getAttribute('href') === `#${current.id}`;
+      if (active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
 
-// Close menu when clicking outside
-document.addEventListener('click', (e) => {
-  if (
-    navLinks.classList.contains('open') &&
-    !navLinks.contains(e.target) &&
-    !hamburger.contains(e.target)
-  ) {
-    toggleMenu(true);
-  }
-});
+  /* ---------- Floating chat button: hide while the contact section is on screen ---------- */
+  const fab = $('.chat-fab');
 
-// Close menu on Escape key
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') toggleMenu(true);
-});
+  /* ---------- Throttled scroll handler ---------- */
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      updateHeader();
+      updateActive();
+      ticking = false;
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateHeader();
+  updateActive();
 
-/* ============================================================
-   SMOOTH SCROLL — for all anchor links (with navbar offset)
-   ============================================================ */
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener('click', function (e) {
-    const href = this.getAttribute('href');
-    if (href === '#') return;
-    const target = document.querySelector(href);
-    if (!target) return;
-    e.preventDefault();
-    const navHeight = navbar ? navbar.offsetHeight : 72;
-    const offsetTop = target.getBoundingClientRect().top + window.scrollY - navHeight;
-    window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-  });
-});
-
-/* ============================================================
-   ACTIVE NAV LINK — highlight based on scroll position
-   ============================================================ */
-const sections = $$('section[id]');
-
-function updateActiveLink() {
-  let currentSection = '';
-  const navHeight = navbar ? navbar.offsetHeight : 72;
-
-  sections.forEach((section) => {
-    const top = section.offsetTop - navHeight - 40;
-    if (window.scrollY >= top) {
-      currentSection = section.getAttribute('id');
-    }
+  /* ---------- Reveal on scroll + hero score rings ---------- */
+  const revealEls = $$('.reveal');
+  // Stagger siblings inside the same grid.
+  revealEls.forEach((el) => {
+    const siblings = $$(':scope > .reveal', el.parentElement);
+    el.style.setProperty('--i', String(siblings.indexOf(el)));
   });
 
-  navLinkList.forEach((link) => {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === `#${currentSection}`) {
-      link.classList.add('active');
-    }
-  });
-}
+  const heroVisual = $('.hero-visual');
 
-window.addEventListener('scroll', updateActiveLink, { passive: true });
-updateActiveLink();
-
-/* ============================================================
-   SCROLL REVEAL ANIMATION — IntersectionObserver
-   ============================================================ */
-function initReveal() {
-  const revealElements = $$('.reveal');
-
-  if (!revealElements.length) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry, index) => {
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          // Stagger animation for sibling elements
-          const siblings = Array.from(
-            entry.target.parentElement.querySelectorAll('.reveal:not(.visible)')
-          );
-          const delay = siblings.indexOf(entry.target) * 80;
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, delay);
-          observer.unobserve(entry.target);
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
         }
       });
-    },
-    {
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px',
-    }
-  );
-
-  revealElements.forEach((el) => observer.observe(el));
-}
-
-// Wait for DOM fully loaded
-document.addEventListener('DOMContentLoaded', initReveal);
-// Also run immediately in case DOM is already ready
-if (document.readyState !== 'loading') initReveal();
-
-/* ============================================================
-   BACK TO TOP BUTTON
-   ============================================================ */
-function handleBackToTop() {
-  if (window.scrollY > 400) {
-    backToTop.classList.add('visible');
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    revealEls.forEach((el) => io.observe(el));
+    if (heroVisual) io.observe(heroVisual);
   } else {
-    backToTop.classList.remove('visible');
-  }
-}
-
-if (backToTop) {
-  window.addEventListener('scroll', handleBackToTop, { passive: true });
-  backToTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-}
-
-/* ============================================================
-   CONTACT FORM VALIDATION
-   ============================================================ */
-
-/**
- * Show an error message on a form field.
- * @param {HTMLElement} field  – input/select/textarea
- * @param {string}      msg    – error message
- * @param {string}      errorId – id of the error span
- */
-function showError(field, msg, errorId) {
-  field.classList.add('error');
-  const span = $(`#${errorId}`);
-  if (span) span.textContent = msg;
-}
-
-/**
- * Clear error message on a form field.
- * @param {HTMLElement} field
- * @param {string}      errorId
- */
-function clearError(field, errorId) {
-  field.classList.remove('error');
-  const span = $(`#${errorId}`);
-  if (span) span.textContent = '';
-}
-
-/**
- * Validates the full contact form.
- * @returns {boolean} true if all valid
- */
-function validateForm() {
-  let isValid = true;
-
-  const name    = $('#name');
-  const email   = $('#email');
-  const phone   = $('#phone');
-  const service = $('#service');
-  const message = $('#message');
-
-  // --- Name validation ---
-  if (!name.value.trim()) {
-    showError(name, 'Full name is required.', 'nameError');
-    isValid = false;
-  } else if (name.value.trim().length < 2) {
-    showError(name, 'Name must be at least 2 characters.', 'nameError');
-    isValid = false;
-  } else {
-    clearError(name, 'nameError');
+    revealEls.forEach((el) => el.classList.add('is-in'));
+    if (heroVisual) heroVisual.classList.add('is-in');
   }
 
-  // --- Email validation ---
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email.value.trim()) {
-    showError(email, 'Email address is required.', 'emailError');
-    isValid = false;
-  } else if (!emailRegex.test(email.value.trim())) {
-    showError(email, 'Please enter a valid email address.', 'emailError');
-    isValid = false;
-  } else {
-    clearError(email, 'emailError');
+  if (fab && cta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      fab.classList.toggle('is-hidden', entry.isIntersecting);
+    }, { threshold: 0.2 }).observe(cta);
   }
 
-  // --- Phone validation (optional, but validate if filled) ---
-  if (phone.value.trim()) {
-    const phoneRegex = /^[+]?[\d\s\-().]{7,15}$/;
-    if (!phoneRegex.test(phone.value.trim())) {
-      showError(phone, 'Please enter a valid phone number.', 'phoneError');
-      isValid = false;
-    } else {
-      clearError(phone, 'phoneError');
-    }
-  } else {
-    clearError(phone, 'phoneError');
-  }
-
-  // --- Service validation ---
-  if (!service.value) {
-    showError(service, 'Please select a service.', 'serviceError');
-    isValid = false;
-  } else {
-    clearError(service, 'serviceError');
-  }
-
-  // --- Message validation ---
-  if (!message.value.trim()) {
-    showError(message, 'Message is required.', 'messageError');
-    isValid = false;
-  } else if (message.value.trim().length < 10) {
-    showError(message, 'Message must be at least 10 characters.', 'messageError');
-    isValid = false;
-  } else {
-    clearError(message, 'messageError');
-  }
-
-  return isValid;
-}
-
-// Real-time inline validation (on blur)
-['name', 'email', 'phone', 'service', 'message'].forEach((id) => {
-  const field = $(`#${id}`);
-  if (field) {
-    field.addEventListener('blur', validateForm);
-    field.addEventListener('input', () => {
-      if (field.classList.contains('error')) validateForm();
+  /* ---------- Service CTAs pre-select the project type ---------- */
+  const form = $('#contactForm');
+  const projectSelect = $('#projectType');
+  $$('[data-project-type]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (!projectSelect) return;
+      projectSelect.value = link.dataset.projectType;
+      clearFieldError(projectSelect);
+      // Move focus into the form after the smooth scroll so users can start typing.
+      setTimeout(() => { const n = $('#name'); if (n) n.focus({ preventScroll: true }); }, reduceMotion ? 0 : 600);
     });
+  });
+
+  /* ==========================================================================
+     Contact form: validation + delivery
+     ========================================================================== */
+  if (!form) return;
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const statusEl = $('#formStatus');
+  const submitBtn = $('[type="submit"]', form);
+  const submitLabel = submitBtn ? $('.btn-label', submitBtn) : null;
+  const defaultLabel = submitLabel ? submitLabel.textContent : '';
+
+  const rules = {
+    name:        (v) => (v.trim().length >= 2 ? '' : 'Please tell us your name.'),
+    email:       (v) => (EMAIL_RE.test(v.trim()) ? '' : 'Please enter a valid email so we can reply.'),
+    projectType: (v) => (v ? '' : 'Please choose the option closest to your project.'),
+    message:     (v) => (v.trim().length >= 10 ? '' : 'A sentence or two is plenty: what should the site achieve?'),
+  };
+
+  function setFieldError(field, msg) {
+    const wrap = field.closest('.field');
+    const err = $(`#${field.id}-error`);
+    if (wrap) wrap.classList.toggle('has-error', Boolean(msg));
+    if (err) err.textContent = msg;
+    if (msg) {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', `${field.id}-error`);
+    } else {
+      field.removeAttribute('aria-invalid');
+    }
   }
-});
+  function clearFieldError(field) { setFieldError(field, ''); }
 
-// Form submit handler
-if (contactForm) {
-  contactForm.addEventListener('submit', function (e) {
+  function validateField(field) {
+    const rule = rules[field.name];
+    if (!rule) return true;
+    const msg = rule(field.value);
+    setFieldError(field, msg);
+    return !msg;
+  }
+
+  Object.keys(rules).forEach((name) => {
+    const field = form.elements[name];
+    if (!field) return;
+    field.addEventListener('blur', () => { if (field.value) validateField(field); });
+    field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') validateField(field); });
+    field.addEventListener('change', () => { if (field.getAttribute('aria-invalid') === 'true') validateField(field); });
+  });
+
+  function setStatus(type, msg) {
+    if (!statusEl) return;
+    statusEl.className = `form-status${type ? ` is-${type}` : ''}`;
+    statusEl.textContent = msg;
+  }
+
+  function setBusy(busy) {
+    if (!submitBtn) return;
+    submitBtn.setAttribute('aria-busy', String(busy));
+    submitBtn.disabled = busy;
+    if (submitLabel) submitLabel.textContent = busy ? 'Sending…' : defaultLabel;
+  }
+
+  function collect() {
+    const data = {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      projectType: projectSelect ? projectSelect.options[projectSelect.selectedIndex].text : '',
+      message: form.elements.message.value.trim(),
+      page: window.location.href,
+    };
+    return data;
+  }
+
+  // Fallback when no form endpoint is configured: open the visitor's email app pre-filled.
+  function sendViaMailto(data) {
+    const to = (form.getAttribute('action') || '').replace(/^mailto:/i, '') || 'svnnexussolutions@gmail.com';
+    const subject = `New project enquiry: ${data.projectType} (${data.name})`;
+    const body = [
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Project type: ${data.projectType}`,
+      '',
+      data.message,
+    ].join('\n');
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    setStatus('', '');
 
-    if (!validateForm()) {
-      // Scroll to first error
-      const firstError = contactForm.querySelector('.error');
-      if (firstError) {
-        const top = firstError.getBoundingClientRect().top + window.scrollY - 120;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+    const fields = Object.keys(rules).map((n) => form.elements[n]).filter(Boolean);
+    const invalid = fields.filter((f) => !validateField(f));
+    if (invalid.length) {
+      invalid[0].focus();
+      setStatus('error', 'Please fix the highlighted field' + (invalid.length > 1 ? 's' : '') + ' and try again.');
       return;
     }
 
-    // Simulate form submission (replace with real API call)
-    const submitBtn = contactForm.querySelector('[type="submit"]');
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
-
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
-      contactForm.reset();
-      formSuccess.classList.add('show');
-
-      // Hide success after 5s
-      setTimeout(() => formSuccess.classList.remove('show'), 5000);
-    }, 1500);
-  });
-}
-
-/* ============================================================
-   NAVBAR LOGO & LINKS — smooth scroll back to top
-   ============================================================ */
-const logoLink = $('.nav-logo');
-if (logoLink) {
-  logoLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-}
-
-/* ============================================================
-   ANIMATED COUNTER — for hero stats on first viewport entry
-   ============================================================ */
-function animateCounter(el, target, suffix = '', duration = 1400) {
-  let start = 0;
-  const step = Math.ceil(duration / target);
-  const timer = setInterval(() => {
-    start += 1;
-    el.textContent = start + suffix;
-    if (start >= target) {
-      el.textContent = target + suffix;
-      clearInterval(timer);
+    // Honeypot: silently accept and drop bot submissions.
+    if (form.elements.company_website && form.elements.company_website.value) {
+      form.reset();
+      setStatus('success', "Thanks! We'll be in touch within one business day.");
+      return;
     }
-  }, step);
-}
 
-function initCounters() {
-  const statsSection = $('.hero-stats');
-  if (!statsSection) return;
+    const data = collect();
+    const endpoint = (form.dataset.endpoint || '').trim();
 
-  const nums = [
-    { el: $$('.stat-num')[0], target: 120, suffix: '+' },
-    { el: $$('.stat-num')[1], target: 95,  suffix: '%' },
-    { el: $$('.stat-num')[2], target: 8,   suffix: '+' },
-  ];
+    if (!endpoint) {
+      sendViaMailto(data);
+      setStatus('success', "Your email app should open with your message ready to send. Prefer chat? Use the WhatsApp button.");
+      return;
+    }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (entries[0].isIntersecting) {
-        nums.forEach(({ el, target, suffix }) => {
-          if (el) animateCounter(el, target, suffix);
-        });
-        observer.disconnect();
-      }
-    },
-    { threshold: 0.5 }
-  );
-
-  observer.observe(statsSection);
-}
-
-document.addEventListener('DOMContentLoaded', initCounters);
-if (document.readyState !== 'loading') initCounters();
-
-/* ============================================================
-   NAVBAR HIDE ON MOBILE RESIZE — if window grows past mobile
-   ============================================================ */
-window.addEventListener('resize', () => {
-  if (window.innerWidth > 768 && navLinks.classList.contains('open')) {
-    toggleMenu(true);
-  }
-});
+    setBusy(true);
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      form.reset();
+      setStatus('success', "Thanks! Your enquiry is in. We'll reply within one business day with next steps.");
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { project_type: data.projectType });
+    } catch (err) {
+      setStatus('error', 'Something went wrong sending your message. Please email svnnexussolutions@gmail.com or message us on WhatsApp.');
+    } finally {
+      setBusy(false);
+    }
+  });
+})();

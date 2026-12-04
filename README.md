@@ -1,18 +1,6 @@
 # SVN Nexus Private Limited — Company Website
 
-A modern, fully responsive business website for **SVN Nexus Private Limited**, a software services company offering custom app development and digital marketing solutions.
-
----
-
-## 📁 Project Structure
-
-```
-SVN_Nexus/
-├── index.html   ← Main HTML markup (semantic, accessible)
-├── style.css    ← All styles (responsive, animations, design tokens)
-├── script.js    ← JavaScript (menu, scrolling, reveal, form validation)
-└── README.md    ← This file
-```
+A modern, fully responsive business website for **SVN Nexus Private Limited**, a web development agency building fast, SEO-ready websites, e-commerce stores and redesigns.
 
 ---
 
@@ -43,57 +31,51 @@ npx serve .
 
 ---
 
-## ✨ Features
+## ✨ What's in the site
 
-| Feature | Details |
+A single-page, conversion-focused agency site in plain HTML, CSS and vanilla JS (no build step).
+
+| Section | Purpose |
 |---|---|
-| **Responsive Design** | Mobile, tablet & desktop layouts |
-| **Sticky Navigation** | Shrinks & adds shadow on scroll |
-| **Mobile Hamburger Menu** | Animated open/close with JS |
-| **Scroll Reveal Animations** | IntersectionObserver-based fade-ins |
-| **Animated Counters** | Stats count up when scrolled into view |
-| **Active Nav Highlighting** | Current section highlighted in nav |
-| **Contact Form Validation** | Real-time front-end validation with error messages |
-| **Back-to-Top Button** | Smooth scroll, appears after 400px |
-| **Modern UI** | Gradient accents, cards, shadows, hover effects |
-| **No Frameworks** | Pure HTML, CSS & Vanilla JS |
+| Sticky header | Logo, 4 links (Services, Work, Process, Reviews), "Book a Free Strategy Call" |
+| Hero | Outcome-led headline, primary CTA, PageSpeed/leads mockup built in HTML/CSS |
+| Trust bar | Client logos, key metrics, star-rating badge |
+| Services | 4 benefit-led cards; each CTA pre-selects the project type in the form |
+| Case studies | Problem → Solution → Result grid |
+| Process | 4-step timeline plus guarantees |
+| Testimonials | Quote cards with name, role, company |
+| Contact | Closing CTA, 4-field form with validation, WhatsApp and email |
+
+**SEO & performance:** semantic HTML5 with one `<h1>`, full meta + Open Graph + Twitter tags, canonical URL, JSON-LD (`Organization`, `ProfessionalService`, `WebSite`, `WebPage`), `robots.txt`, `sitemap.xml`, inline SVG icons (no icon font), lazy-loaded images with fixed dimensions, reduced-motion support, cache headers in `server.js`.
+
+**Before going live:** work through [`PLACEHOLDERS.md`](PLACEHOLDERS.md).
 
 ---
 
-## 🎨 Color Palette
+## 🎨 Design tokens
 
-| Color | Hex | Usage |
+| Token | Hex | Usage |
 |---|---|---|
-| Indigo | `#4F46E5` | Primary brand colour |
-| Cyan | `#06B6D4` | Accent / gradient end |
-| Purple | `#8B5CF6` | Secondary accent |
-| Emerald | `#10B981` | Success / check icons |
-| Slate Dark | `#0F172A` | Headings / footer bg |
+| Ink | `#0B1220` | Headings, hero, closing CTA |
+| Background | `#FAFAF8` | Page background |
+| Accent (indigo) | `#4F46E5` | Buttons, links |
+| Success | `#047857` | Result metrics, checkmarks |
+
+Fonts: Plus Jakarta Sans (headings) and Inter (body) from Google Fonts.
 
 ---
 
-## 🌐 Sections
+## 📦 Files
 
-1. **Hero** — Headline, CTAs, animated dashboard mockup, stats
-2. **About** — Company intro, team photo, key highlights
-3. **Services** — App Creation, Digital Marketing, Tech Consulting cards
-4. **Why Choose Us** — 6 feature highlight cards
-5. **Portfolio** — 3 sample projects with real Unsplash images
-6. **Testimonials** — 3 client reviews with ratings
-7. **Contact** — Form with validation + company contact details
-8. **Footer** — Links, social icons, copyright
-
----
-
-## 📦 External Resources Used
-
-- **Google Fonts** — Inter (loaded via CDN)
-- **Font Awesome 6** — Icons (loaded via CDN)
-- **Unsplash** — Placeholder project images (free, no attribution required for demos)
-- **Pravatar.cc** — Placeholder avatar images for testimonials
-
-> No npm packages or build tools required. Everything runs in the browser as-is.
+```
+index.html     Markup, SEO head, JSON-LD
+style.css      Design system and all styles
+script.js      Header, mobile menu, scroll reveal, form validation and delivery
+server.js      Static server for Azure App Service
+assets/        Favicon, logo, OG image, case study images
+robots.txt, sitemap.xml
+```
 
 ---
 
-© 2024 SVN Nexus Private Limited. All rights reserved.
+© 2026 SVN Nexus Private Limited. All rights reserved.

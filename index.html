@@ -1,559 +1,732 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SVN Nexus Private Limited – Custom App Development & Digital Marketing Services" />
-  <title>SVN Nexus Private Limited</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- ============ Primary SEO ============ -->
+  <title>SVN Nexus | Web Development Agency in Hyderabad for Fast, Lead-Generating Websites</title>
+  <meta name="description" content="SVN Nexus builds high-performance websites, e-commerce stores and redesigns that load in under a second, rank on Google and turn visitors into qualified leads. Book a free strategy call." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="SVN Nexus Private Limited" />
+  <meta name="theme-color" content="#0B1220" />
+  <link rel="canonical" href="https://svnnexus.com/" />
+
+  <!-- ============ Open Graph / Social ============ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SVN Nexus" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://svnnexus.com/" />
+  <meta property="og:title" content="SVN Nexus | Fast, Lead-Generating Websites for Growing Businesses" />
+  <meta property="og:description" content="Custom web development, e-commerce, redesigns and SEO. 95+ PageSpeed scores, measurable lead growth, fixed-price projects. Book a free strategy call." />
+  <meta property="og:image" content="https://svnnexus.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SVN Nexus: websites that load fast and generate leads" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SVN Nexus | Fast, Lead-Generating Websites" />
+  <meta name="twitter:description" content="Custom web development, e-commerce, redesigns and SEO built for speed, rankings and ROI." />
+  <meta name="twitter:image" content="https://svnnexus.com/assets/og-image.jpg" />
+  <!-- [PLACEHOLDER: Add <meta name="twitter:site" content="@yourhandle" /> once you have an X/Twitter account.] -->
+
+  <!-- ============ Icons ============ -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!-- ============ Fonts (preconnect + swap to avoid render blocking) ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+
   <link rel="stylesheet" href="style.css" />
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- ============ Structured data (JSON-LD) ============ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://svnnexus.com/#organization",
+        "name": "SVN Nexus Private Limited",
+        "alternateName": "SVN Nexus",
+        "url": "https://svnnexus.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://svnnexus.com/assets/logo-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "email": "svnnexussolutions@gmail.com",
+        "telephone": "+91-6300966077",
+        "sameAs": [
+          "https://www.linkedin.com/company/PLACEHOLDER-your-company",
+          "https://www.instagram.com/PLACEHOLDER-your-handle",
+          "https://github.com/PLACEHOLDER-your-org"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+91-6300966077",
+          "email": "svnnexussolutions@gmail.com",
+          "areaServed": ["IN", "US", "GB", "AE", "AU", "CA"],
+          "availableLanguage": ["English", "Hindi", "Telugu"]
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://svnnexus.com/#business",
+        "name": "SVN Nexus",
+        "description": "Web development agency building fast, SEO-ready websites, e-commerce stores and website redesigns that generate leads for growing businesses.",
+        "url": "https://svnnexus.com/",
+        "image": "https://svnnexus.com/assets/og-image.jpg",
+        "logo": "https://svnnexus.com/assets/logo-512.png",
+        "parentOrganization": { "@id": "https://svnnexus.com/#organization" },
+        "email": "svnnexussolutions@gmail.com",
+        "telephone": "+91-6300966077",
+        "priceRange": "₹₹",
+        "currenciesAccepted": "INR, USD",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "PLACEHOLDER: Street address",
+          "addressLocality": "Hyderabad",
+          "addressRegion": "Telangana",
+          "postalCode": "PLACEHOLDER: PIN code",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Hyderabad" },
+          { "@type": "Country", "name": "India" },
+          { "@type": "Place", "name": "Worldwide" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "09:00",
+            "closes": "19:00"
+          }
+        ],
+        "knowsAbout": ["Web development", "E-commerce development", "Website redesign", "Technical SEO", "Core Web Vitals", "Conversion rate optimization"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Web development services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Web Development", "description": "Custom marketing websites and web applications engineered for speed, security and lead generation." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-Commerce Development", "description": "Shopify, WooCommerce and headless stores built to increase conversion rate and average order value." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Redesign", "description": "Conversion-focused redesigns that preserve SEO rankings while lifting enquiries." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO & Speed Optimization", "description": "Technical SEO, Core Web Vitals and PageSpeed optimization to rank higher and convert more visitors." } }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://svnnexus.com/#website",
+        "url": "https://svnnexus.com/",
+        "name": "SVN Nexus",
+        "publisher": { "@id": "https://svnnexus.com/#organization" },
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://svnnexus.com/#webpage",
+        "url": "https://svnnexus.com/",
+        "name": "SVN Nexus | Web Development Agency for Fast, Lead-Generating Websites",
+        "isPartOf": { "@id": "https://svnnexus.com/#website" },
+        "about": { "@id": "https://svnnexus.com/#business" },
+        "primaryImageOfPage": "https://svnnexus.com/assets/og-image.jpg",
+        "inLanguage": "en-IN"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Marks the page as JS-enabled before first paint, so reveal animations never hide content for no-JS visitors or crawlers. -->
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <!-- ========== NAVIGATION ========== -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo">
-        <span class="logo-icon"><i class="fa-solid fa-hexagon-nodes"></i></span>
-        <span class="logo-text">SVN <span class="accent">Nexus</span></span>
+  <!-- ============ Inline SVG icon sprite (no icon-font download) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.6l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h9.1a1.5 1.5 0 0 0 1.5-1.1L21.5 8H6"/></g></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></g></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></g></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 23.9 12c0-3.2-1.2-6.1-3.5-8.4z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" aria-label="SVN Nexus home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4F46E5"/>
+          <path d="M9 21.5 16 9l7 12.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="21.5" r="2.3" fill="#A5F3FC"/>
+        </svg>
+        <span class="brand-name">SVN Nexus</span>
       </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home"     class="nav-link">Home</a></li>
-        <li><a href="#about"    class="nav-link">About</a></li>
-        <li><a href="#services" class="nav-link">Services</a></li>
-        <li><a href="#why-us"   class="nav-link">Why Us</a></li>
-        <li><a href="#portfolio"class="nav-link">Portfolio</a></li>
-        <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
-        <li><a href="#contact"  class="nav-link">Contact</a></li>
-      </ul>
-      <a href="#contact" class="btn btn-nav">Get a Quote</a>
-      <!-- Hamburger Button -->
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary nav-cta-mobile" data-cta="nav-mobile">Book a Free Strategy Call</a>
+      </nav>
+
+      <!-- [PLACEHOLDER: If you use Calendly / Cal.com, swap href="#contact" for your booking link on every "Book a Free Strategy Call" button.] -->
+      <a href="#contact" class="btn btn-primary nav-cta" data-cta="nav">Book a Free Strategy Call</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
       </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- ========== HERO SECTION ========== -->
-  <section class="hero" id="home">
-    <div class="hero-bg-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="shape shape-3"></div>
-    </div>
-    <div class="container hero-content">
-      <div class="hero-text reveal">
-        <span class="badge">🚀 Trusted Software Partner</span>
-        <h1>Build Powerful Apps<br /><span class="gradient-text">and Grow Digitally</span></h1>
-        <p class="hero-sub">
-          SVN Nexus Private Limited crafts high-performance custom applications and
-          data-driven digital marketing strategies that help your business thrive in the modern era.
+  <main id="main">
+
+    <!-- =====================================================================
+         2. HERO
+         ===================================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-dark">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Now booking projects for <span data-next-quarter>next quarter</span>
+          </p>
+          <h1 id="hero-title">Websites that load in under a second and turn visitors into <span class="hl">qualified leads</span>.</h1>
+          <p class="hero-sub">
+            SVN Nexus designs and builds fast, SEO-ready websites and online stores for growing businesses.
+            You get a site that ranks, converts and pays for itself, delivered on a fixed price and a fixed timeline.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary btn-lg" data-cta="hero">
+              Book a Free Strategy Call
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="#work" class="btn btn-ghost btn-lg">See client results</a>
+          </div>
+          <ul class="hero-assurances">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>30-minute call, no obligation</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Written proposal in 48 hours</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>You own 100% of the code</li>
+          </ul>
+        </div>
+
+        <!-- Hero visual: pure HTML/CSS product mockup (crisp at any size, zero image weight).
+             [PLACEHOLDER: Optionally replace .browser with a real screenshot of your best project:
+             <img src="assets/hero-project.webp" width="1200" height="800" alt="Homepage of [Client] website built by SVN Nexus" fetchpriority="high" />] -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">pagespeed.web.dev / your-new-site.com</span>
+            </div>
+            <div class="browser-body">
+              <div class="scores">
+                <div class="score" style="--v:99"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9"/><circle class="arc" cx="18" cy="18" r="15.9"/></svg><b>99</b><small>Performance</small></div>
+                <div class="score" style="--v:100"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9"/><circle class="arc" cx="18" cy="18" r="15.9"/></svg><b>100</b><small>Accessibility</small></div>
+                <div class="score" style="--v:100"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9"/><circle class="arc" cx="18" cy="18" r="15.9"/></svg><b>100</b><small>Best Practices</small></div>
+                <div class="score" style="--v:100"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9"/><circle class="arc" cx="18" cy="18" r="15.9"/></svg><b>100</b><small>SEO</small></div>
+              </div>
+              <div class="vitals">
+                <div><span>Largest Contentful Paint</span><strong>0.8 s</strong></div>
+                <div><span>Interaction to Next Paint</span><strong>64 ms</strong></div>
+                <div><span>Cumulative Layout Shift</span><strong>0.01</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="float-card float-leads">
+            <span class="fc-label">Inbound leads / month</span>
+            <span class="fc-value">+45%</span>
+            <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none"><path d="M0 30 L20 27 L40 28 L60 20 L80 16 L100 9 L120 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="float-card float-rank">
+            <span class="fc-label">Google ranking</span>
+            <span class="fc-value">#3 → #1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. TRUST & SOCIAL PROOF BAR
+         ===================================================================== -->
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="container">
+        <h2 id="trust-title" class="trust-title">Trusted by founders and marketing teams across India, the UAE and the US</h2>
+
+        <!-- [PLACEHOLDER: Replace these text wordmarks with real client logos (SVG preferred), e.g.
+             <img src="assets/logos/client.svg" alt="Client name logo" width="120" height="32" loading="lazy" />
+             Only show logos you have permission to use.] -->
+        <ul class="logo-row" aria-label="Client logos">
+          <li class="logo-wm wm-1">[PLACEHOLDER: Client 1]</li>
+          <li class="logo-wm wm-2">[PLACEHOLDER: Client 2]</li>
+          <li class="logo-wm wm-3">[PLACEHOLDER: Client 3]</li>
+          <li class="logo-wm wm-4">[PLACEHOLDER: Client 4]</li>
+          <li class="logo-wm wm-5">[PLACEHOLDER: Client 5]</li>
+        </ul>
+
+        <!-- [PLACEHOLDER: Confirm every metric below is accurate for your agency before going live.] -->
+        <dl class="metrics">
+          <div class="metric">
+            <dt>Average PageSpeed score</dt>
+            <dd>95+</dd>
+          </div>
+          <div class="metric">
+            <dt>Projects delivered</dt>
+            <dd>50+</dd>
+          </div>
+          <div class="metric">
+            <dt>Average lift in enquiries</dt>
+            <dd>2.1×</dd>
+          </div>
+          <div class="metric">
+            <dt>Projects launched on time</dt>
+            <dd>98%</dd>
+          </div>
+        </dl>
+
+        <!-- [PLACEHOLDER: Link to your Google Business Profile / Clutch reviews and set your real rating and review count.] -->
+        <a class="rating-badge" href="#reviews">
+          <span class="stars" aria-hidden="true">
+            <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+          </span>
+          <span><strong>4.9 / 5</strong> average rating from <strong>[PLACEHOLDER: 30+]</strong> verified client reviews</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SERVICES (BENEFIT-DRIVEN)
+         ===================================================================== -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Everything you need to turn your website into your best salesperson</h2>
+          <p class="section-lead">We don't sell pages. We build growth assets measured on speed, rankings and the number of customers they bring you.</p>
+        </header>
+
+        <div class="services-grid">
+          <article class="card service reveal">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div>
+            <h3>Custom Web Development</h3>
+            <p class="service-value">A hand-coded site that loads instantly, ranks on Google and turns traffic into booked calls, with no bloated templates or plugin headaches.</p>
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sub-second load times on mobile</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Conversion-first page layouts and copy</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Easy CMS so your team can edit content</li>
+            </ul>
+            <a href="#contact" class="text-link" data-project-type="custom-website">Plan my website <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card service reveal">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></div>
+            <h3>E-Commerce Stores</h3>
+            <p class="service-value">Shopify, WooCommerce or headless stores engineered to lift conversion rate and average order value, not just to list products.</p>
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Frictionless one-page checkout</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Razorpay, Stripe &amp; UPI payments</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Inventory, shipping &amp; CRM integrations</li>
+            </ul>
+            <a href="#contact" class="text-link" data-project-type="ecommerce">Grow my online sales <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card service reveal">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></div>
+            <h3>Website Redesigns</h3>
+            <p class="service-value">Turn an outdated site that embarrasses you into one that wins trust in five seconds, without losing the Google rankings you already have.</p>
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Conversion audit before we design</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>SEO-safe migration with 301 mapping</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Modern, mobile-first brand refresh</li>
+            </ul>
+            <a href="#contact" class="text-link" data-project-type="redesign">Redesign my site <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card service reveal">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></div>
+            <h3>SEO &amp; Speed Optimization</h3>
+            <p class="service-value">Every extra second of load time costs you customers. We fix Core Web Vitals and technical SEO so you rank higher and convert more of the traffic you already have.</p>
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>90+ PageSpeed, or we keep working</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Schema, sitemaps &amp; on-page SEO</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Monthly ranking &amp; lead reports</li>
+            </ul>
+            <a href="#contact" class="text-link" data-project-type="seo-speed">Speed up my site <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+
+        <p class="services-more">
+          Also available: mobile apps (iOS &amp; Android), custom software and performance marketing.
+          <a href="#contact" class="text-link" data-project-type="other">Tell us what you need <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </p>
-        <div class="hero-cta">
-          <a href="#contact"  class="btn btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
-          <a href="#services" class="btn btn-outline">Our Services</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><span class="stat-num">120+</span><span class="stat-label">Projects Done</span></div>
-          <div class="stat-divider"></div>
-          <div class="stat"><span class="stat-num">95%</span><span class="stat-label">Client Satisfaction</span></div>
-          <div class="stat-divider"></div>
-          <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Years Experience</span></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. FEATURED PORTFOLIO / CASE STUDIES
+         ===================================================================== -->
+    <section class="section section-alt" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head section-head-split">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2 id="work-title">Real business problems, measurable results</h2>
+          </div>
+          <p class="section-lead">Every project starts with a number we want to move. Here's what that looks like in practice.</p>
+        </header>
+
+        <!-- [PLACEHOLDER: Replace all three case studies (client name, industry, copy, metrics and screenshot) with your real projects.
+             Screenshots: 1200×750 JPG/WebP in assets/work/.] -->
+        <div class="work-grid">
+          <article class="case reveal">
+            <figure class="case-media">
+              <img src="assets/work/case-clinic.jpg" width="1200" height="750" loading="lazy" decoding="async"
+                   alt="Redesigned homepage of a multi-location dental clinic with an online appointment booking widget" />
+            </figure>
+            <div class="case-body">
+              <p class="case-meta"><span class="tag">Healthcare</span> Website redesign</p>
+              <h3>[PLACEHOLDER: BrightSmile Dental Clinics]</h3>
+              <dl class="psr">
+                <div><dt>Problem</dt><dd>A slow, dated site with no online booking. Patients were calling competitors instead.</dd></div>
+                <div><dt>Solution</dt><dd>Mobile-first redesign, instant online booking and local SEO pages for each branch.</dd></div>
+              </dl>
+              <p class="case-result"><strong>+45%</strong> appointment requests in 90 days</p>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <figure class="case-media">
+              <img src="assets/work/case-store.jpg" width="1200" height="750" loading="lazy" decoding="async"
+                   alt="Product page of a handcrafted home décor online store with a streamlined add-to-cart and checkout" />
+            </figure>
+            <div class="case-body">
+              <p class="case-meta"><span class="tag">D2C retail</span> E-commerce build</p>
+              <h3>[PLACEHOLDER: Kaari Home Décor]</h3>
+              <dl class="psr">
+                <div><dt>Problem</dt><dd>A 6-second mobile load time and a 5-step checkout were losing 7 in 10 carts.</dd></div>
+                <div><dt>Solution</dt><dd>Headless Shopify storefront, one-page checkout with UPI, and image optimization.</dd></div>
+              </dl>
+              <p class="case-result"><strong>2.3×</strong> online revenue, cart abandonment down 38%</p>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <figure class="case-media">
+              <img src="assets/work/case-saas.jpg" width="1200" height="750" loading="lazy" decoding="async"
+                   alt="Marketing website for a B2B logistics software company showing a demo request form above the fold" />
+            </figure>
+            <div class="case-body">
+              <p class="case-meta"><span class="tag">B2B SaaS</span> SEO &amp; speed</p>
+              <h3>[PLACEHOLDER: FleetLine Logistics]</h3>
+              <dl class="psr">
+                <div><dt>Problem</dt><dd>Great product, invisible on Google, and a PageSpeed score of 38.</dd></div>
+                <div><dt>Solution</dt><dd>Core Web Vitals rebuild, technical SEO, schema and 20 intent-led landing pages.</dd></div>
+              </dl>
+              <p class="case-result"><strong>+180%</strong> organic traffic, PageSpeed 38 → 98</p>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="hero-image reveal reveal-right">
-        <div class="hero-card-mockup">
-          <div class="mockup-header">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          </div>
-          <div class="mockup-body">
-            <div class="mockup-line w80"></div>
-            <div class="mockup-line w60 accent-line"></div>
-            <div class="mockup-block">
-              <div class="mockup-icon"><i class="fa-solid fa-mobile-screen"></i></div>
-              <div class="mockup-text-block">
-                <div class="mockup-line w100"></div>
-                <div class="mockup-line w70"></div>
-              </div>
+    </section>
+
+    <!-- =====================================================================
+         6. WHY CHOOSE US / PROCESS
+         ===================================================================== -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">How we work</p>
+          <h2 id="process-title">From first call to launch in as little as four weeks</h2>
+          <p class="section-lead">A clear, fixed-scope process with one point of contact. You always know what's happening, what's next and what it costs.</p>
+        </header>
+
+        <ol class="timeline">
+          <li class="step reveal">
+            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
+            <p class="step-time">Week 1</p>
+            <h3>Discovery</h3>
+            <p>We dig into your goals, customers and competitors, then send a fixed-price proposal with clear success metrics.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></div>
+            <p class="step-time">Weeks 1–2</p>
+            <h3>Design</h3>
+            <p>Conversion-focused wireframes and a polished visual design you review and approve before any code is written.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div>
+            <p class="step-time">Weeks 2–4</p>
+            <h3>Build</h3>
+            <p>Clean, fast code with SEO baked in. You get a live staging link and weekly progress updates.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></div>
+            <p class="step-time">Launch +</p>
+            <h3>Launch &amp; grow</h3>
+            <p>We test, launch and track results, then support you for 30 days so nothing breaks while you grow.</p>
+          </li>
+        </ol>
+
+        <!-- [PLACEHOLDER: Confirm these guarantees match the commitments you are willing to make.] -->
+        <ul class="promises">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <div><h3>Fixed price, no surprises</h3><p>The quote you approve is the price you pay.</p></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <div><h3>On-time delivery</h3><p>Agreed launch date, written into the proposal.</p></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>
+            <div><h3>You own everything</h3><p>Code, design files, domain and hosting accounts.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. TESTIMONIALS
+         ===================================================================== -->
+    <section class="section section-alt" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Client reviews</p>
+          <h2 id="reviews-title">Business owners who stopped worrying about their website</h2>
+        </header>
+
+        <!-- [PLACEHOLDER: Replace every quote, name, role and company with real, permission-granted client testimonials.
+             Optional: swap the initials avatar for a real photo:
+             <img src="assets/clients/name.jpg" width="48" height="48" alt="Photo of [Name]" loading="lazy" />] -->
+        <div class="reviews-grid">
+          <figure class="card review reveal">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
             </div>
-            <div class="mockup-block">
-              <div class="mockup-icon green-icon"><i class="fa-solid fa-chart-line"></i></div>
-              <div class="mockup-text-block">
-                <div class="mockup-line w100"></div>
-                <div class="mockup-line w50"></div>
-              </div>
+            <blockquote>
+              <p>“Our old site looked like it was built in 2012. Within a month of launching the new one, online bookings were up 45% and patients keep telling us how easy it is to use. Communication was excellent the whole way.”</p>
+            </blockquote>
+            <figcaption class="reviewer">
+              <span class="avatar" aria-hidden="true">CN</span>
+              <span><strong>[PLACEHOLDER: Client Name]</strong><span>[PLACEHOLDER: Founder], [PLACEHOLDER: Company]</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card review reveal">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
             </div>
-            <div class="mockup-chart">
-              <div class="bar" style="height:40%"></div>
-              <div class="bar" style="height:70%"></div>
-              <div class="bar" style="height:55%"></div>
-              <div class="bar" style="height:90%"></div>
-              <div class="bar" style="height:65%"></div>
-              <div class="bar" style="height:80%"></div>
+            <blockquote>
+              <p>“They treated our store like it was their own business. The new checkout alone paid for the entire project in six weeks. Fixed price, delivered on the exact date they promised.”</p>
+            </blockquote>
+            <figcaption class="reviewer">
+              <span class="avatar" aria-hidden="true">CN</span>
+              <span><strong>[PLACEHOLDER: Client Name]</strong><span>[PLACEHOLDER: Head of E-commerce], [PLACEHOLDER: Company]</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card review reveal">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
             </div>
-          </div>
-        </div>
-        <div class="floating-badge badge-1"><i class="fa-solid fa-shield-halved"></i> Secure & Scalable</div>
-        <div class="floating-badge badge-2"><i class="fa-solid fa-bolt"></i> Fast Delivery</div>
-      </div>
-    </div>
-    <div class="hero-scroll-hint">
-      <a href="#about"><i class="fa-solid fa-chevron-down"></i></a>
-    </div>
-  </section>
-
-  <!-- ========== ABOUT SECTION ========== -->
-  <section class="about section-pad" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-visual reveal">
-          <div class="about-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80"
-                 alt="SVN Nexus team collaboration" loading="lazy" />
-            <div class="about-experience-badge">
-              <span class="years">8+</span>
-              <span>Years of Excellence</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-text reveal reveal-right">
-          <span class="section-eyebrow">Who We Are</span>
-          <h2 class="section-title">Turning Visions Into <span class="gradient-text">Digital Reality</span></h2>
-          <p>
-            SVN Nexus Private Limited is a full-spectrum technology company headquartered in India.
-            We partner with startups, SMEs, and enterprises to deliver scalable software solutions
-            and result-oriented digital marketing campaigns.
-          </p>
-          <p>
-            Our multidisciplinary team of developers, designers, and marketers combines cutting-edge
-            technology with deep business insight — ensuring every product we build and every campaign
-            we run delivers measurable value.
-          </p>
-          <ul class="about-list">
-            <li><i class="fa-solid fa-circle-check"></i> End-to-end custom software development</li>
-            <li><i class="fa-solid fa-circle-check"></i> Performance-driven digital marketing</li>
-            <li><i class="fa-solid fa-circle-check"></i> Agile delivery with transparent communication</li>
-            <li><i class="fa-solid fa-circle-check"></i> Post-launch support & maintenance</li>
-          </ul>
-          <a href="#services" class="btn btn-primary">Explore Services <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== SERVICES SECTION ========== -->
-  <section class="services section-pad bg-light" id="services">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">What We Do</span>
-        <h2 class="section-title">Our Core <span class="gradient-text">Services</span></h2>
-        <p class="section-desc">From building powerful digital products to driving growth through smart marketing — we do it all under one roof.</p>
-      </div>
-      <div class="services-grid">
-
-        <!-- Service Card 1: App Creation -->
-        <div class="service-card reveal">
-          <div class="service-icon-wrap icon-blue">
-            <i class="fa-solid fa-laptop-code"></i>
-          </div>
-          <h3>App Creation</h3>
-          <p>We design and develop high-performance digital products tailored to your business goals.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Web Applications</li>
-            <li><i class="fa-solid fa-check"></i> Mobile Apps (iOS & Android)</li>
-            <li><i class="fa-solid fa-check"></i> Custom Software Solutions</li>
-            <li><i class="fa-solid fa-check"></i> API Development & Integration</li>
-            <li><i class="fa-solid fa-check"></i> UI/UX Design</li>
-          </ul>
-          <a href="#contact" class="service-link">Start a Project <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-
-        <!-- Service Card 2: Digital Marketing -->
-        <div class="service-card reveal">
-          <div class="service-icon-wrap icon-purple">
-            <i class="fa-solid fa-bullhorn"></i>
-          </div>
-          <h3>Digital Marketing</h3>
-          <p>We craft data-driven campaigns that amplify your brand and convert traffic into loyal customers.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Search Engine Optimization (SEO)</li>
-            <li><i class="fa-solid fa-check"></i> Social Media Marketing</li>
-            <li><i class="fa-solid fa-check"></i> Paid Advertising (PPC / Meta Ads)</li>
-            <li><i class="fa-solid fa-check"></i> Content Strategy & Creation</li>
-            <li><i class="fa-solid fa-check"></i> Email Marketing Campaigns</li>
-          </ul>
-          <a href="#contact" class="service-link">Grow My Brand <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-
-        <!-- Service Card 3: Consulting -->
-        <div class="service-card reveal">
-          <div class="service-icon-wrap icon-green">
-            <i class="fa-solid fa-chart-pie"></i>
-          </div>
-          <h3>Tech Consulting</h3>
-          <p>Strategic guidance on architecture, stack selection, and digital transformation roadmaps.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Technology Roadmapping</li>
-            <li><i class="fa-solid fa-check"></i> Cloud Strategy & Migration</li>
-            <li><i class="fa-solid fa-check"></i> Product Discovery Workshops</li>
-            <li><i class="fa-solid fa-check"></i> Performance Audits</li>
-            <li><i class="fa-solid fa-check"></i> Digital Transformation</li>
-          </ul>
-          <a href="#contact" class="service-link">Book a Consultation <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== WHY CHOOSE US SECTION ========== -->
-  <section class="why-us section-pad" id="why-us">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Our Edge</span>
-        <h2 class="section-title">Why Choose <span class="gradient-text">SVN Nexus</span>?</h2>
-        <p class="section-desc">We combine technical excellence with business acumen to deliver solutions that truly make a difference.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card reveal">
-          <div class="feature-icon"><i class="fa-solid fa-users-gear"></i></div>
-          <h4>Expert Team</h4>
-          <p>Our certified engineers, creative designers, and growth marketers bring deep domain expertise to every engagement.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><i class="fa-solid fa-handshake"></i></div>
-          <h4>Client-Focused Solutions</h4>
-          <p>We listen first. Every solution is shaped around your unique business requirements, timelines, and budget.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><i class="fa-solid fa-microchip"></i></div>
-          <h4>Modern Technologies</h4>
-          <p>We leverage the latest frameworks, cloud platforms, and AI-powered tools to keep you ahead of the competition.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><i class="fa-solid fa-trophy"></i></div>
-          <h4>Results-Driven Marketing</h4>
-          <p>We track KPIs meticulously — every campaign is optimised for ROI, reach, and real business outcomes.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
-          <h4>Security & Compliance</h4>
-          <p>We follow industry best practices for data security and ensure your products meet regulatory standards.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
-          <h4>Dedicated Support</h4>
-          <p>24/7 post-launch support and proactive maintenance so your business never misses a beat.</p>
+            <blockquote>
+              <p>“We went from page four of Google to the top three for our main keywords. Demo requests from organic search have nearly tripled, and the site finally feels as good as our product.”</p>
+            </blockquote>
+            <figcaption class="reviewer">
+              <span class="avatar" aria-hidden="true">CN</span>
+              <span><strong>[PLACEHOLDER: Client Name]</strong><span>[PLACEHOLDER: Marketing Director], [PLACEHOLDER: Company]</span></span>
+            </figcaption>
+          </figure>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ========== PORTFOLIO SECTION ========== -->
-  <section class="portfolio section-pad bg-light" id="portfolio">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Our Work</span>
-        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-        <p class="section-desc">A glimpse into the impactful solutions we've delivered for clients across industries.</p>
-      </div>
-      <div class="portfolio-grid">
+    <!-- =====================================================================
+         8. FINAL CTA & CONTACT FORM
+         ===================================================================== -->
+    <section class="cta-section" id="contact" aria-labelledby="contact-title">
+      <div class="container cta-grid">
+        <div class="cta-copy">
+          <p class="eyebrow eyebrow-dark">Free 30-minute strategy call</p>
+          <h2 id="contact-title">Let's build a website that pays for itself</h2>
+          <p class="cta-lead">Tell us a little about your project. You'll get a reply within one business day with honest advice, a rough budget range and a clear next step, even if we're not the right fit.</p>
 
-        <!-- Project 1 -->
-        <div class="portfolio-card reveal">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80"
-                 alt="HealthTrack Mobile App" loading="lazy" />
-            <div class="portfolio-overlay">
-              <a href="#contact" class="btn btn-white">View Details</a>
-            </div>
-          </div>
-          <div class="portfolio-info">
-            <span class="portfolio-tag">Mobile App</span>
-            <h3>HealthTrack Pro</h3>
-            <p>A cross-platform health & fitness tracking app serving 50,000+ active users with real-time analytics, wearable sync, and AI-powered health insights.</p>
+          <ol class="next-steps">
+            <li><span>1</span>We review your current site and goals</li>
+            <li><span>2</span>We hop on a 30-minute call to map out a plan</li>
+            <li><span>3</span>You get a fixed-price proposal within 48 hours</li>
+          </ol>
+
+          <div class="quick-contact">
+            <!-- [PLACEHOLDER: Confirm this is your WhatsApp Business number (international format, digits only, in the wa.me link).] -->
+            <a class="btn btn-whatsapp" href="https://wa.me/916300966077?text=Hi%20SVN%20Nexus%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" data-cta="whatsapp">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Chat on WhatsApp
+            </a>
+            <a class="contact-line" href="mailto:svnnexussolutions@gmail.com">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>svnnexussolutions@gmail.com
+            </a>
+            <a class="contact-line" href="tel:+916300966077">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+91 63009 66077
+            </a>
           </div>
         </div>
 
-        <!-- Project 2 -->
-        <div class="portfolio-card reveal">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80"
-                 alt="RetailBoost E-commerce Platform" loading="lazy" />
-            <div class="portfolio-overlay">
-              <a href="#contact" class="btn btn-white">View Details</a>
-            </div>
-          </div>
-          <div class="portfolio-info">
-            <span class="portfolio-tag">Web Application</span>
-            <h3>RetailBoost Platform</h3>
-            <p>A full-stack e-commerce management platform with inventory tracking, multi-vendor support, and an integrated digital marketing dashboard.</p>
-          </div>
-        </div>
+        <div class="form-card">
+          <!-- Form delivery:
+               [PLACEHOLDER: Paste your form endpoint (e.g. https://formspree.io/f/xxxxxxx or a Web3Forms URL) into data-endpoint.
+               Until then the form opens the visitor's email app with the enquiry pre-filled, so no lead is ever lost.] -->
+          <form class="contact-form" id="contactForm" action="mailto:svnnexussolutions@gmail.com" method="post" data-endpoint="" novalidate>
+            <h3 class="form-title">Tell us about your project</h3>
 
-        <!-- Project 3 -->
-        <div class="portfolio-card reveal">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=600&q=80"
-                 alt="GrowthLab Digital Marketing Campaign" loading="lazy" />
-            <div class="portfolio-overlay">
-              <a href="#contact" class="btn btn-white">View Details</a>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Priya Sharma" required />
+              <p class="field-error" id="name-error" aria-live="polite"></p>
             </div>
-          </div>
-          <div class="portfolio-info">
-            <span class="portfolio-tag">Digital Marketing</span>
-            <h3>GrowthLab Campaign</h3>
-            <p>A 360° digital marketing strategy for a SaaS startup that achieved 3× lead growth, 65% reduction in CPA, and a 210% increase in organic traffic within 6 months.</p>
-          </div>
-        </div>
 
-      </div>
-    </div>
-  </section>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="priya@company.com" required />
+              <p class="field-error" id="email-error" aria-live="polite"></p>
+            </div>
 
-  <!-- ========== TESTIMONIALS SECTION ========== -->
-  <section class="testimonials section-pad" id="testimonials">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Client Love</span>
-        <h2 class="section-title">What Our <span class="gradient-text">Clients Say</span></h2>
-        <p class="section-desc">We measure our success by the success of our clients.</p>
-      </div>
-      <div class="testimonials-grid">
+            <div class="field">
+              <label for="projectType">Project type</label>
+              <select id="projectType" name="projectType" required>
+                <option value="" disabled selected>Select one</option>
+                <option value="custom-website">New custom website</option>
+                <option value="ecommerce">E-commerce store</option>
+                <option value="redesign">Website redesign</option>
+                <option value="seo-speed">SEO &amp; speed optimization</option>
+                <option value="other">Something else (app, software, marketing)</option>
+              </select>
+              <p class="field-error" id="projectType-error" aria-live="polite"></p>
+            </div>
 
-        <!-- Testimonial 1 -->
-        <div class="testimonial-card reveal">
-          <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
-          <p class="testimonial-text">
-            "SVN Nexus delivered our mobile app 2 weeks ahead of schedule with outstanding quality.
-            Their team was communicative throughout, and the end product exceeded every expectation we had."
-          </p>
-          <div class="testimonial-author">
-            <img src="https://i.pravatar.cc/60?img=11" alt="Rohan Mehta" loading="lazy" />
-            <div>
-              <strong>Rohan Mehta</strong>
-              <span>CEO, TechVenture India</span>
+            <div class="field">
+              <label for="message">What do you want your website to achieve?</label>
+              <textarea id="message" name="message" rows="4" placeholder="e.g. We need more enquiries from Google and a site that looks as professional as our service." required></textarea>
+              <p class="field-error" id="message-error" aria-live="polite"></p>
             </div>
-          </div>
-          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        </div>
 
-        <!-- Testimonial 2 -->
-        <div class="testimonial-card reveal">
-          <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
-          <p class="testimonial-text">
-            "Our organic traffic tripled in just 5 months after engaging SVN Nexus for SEO and content marketing.
-            They truly understand the digital landscape and deliver results, not just reports."
-          </p>
-          <div class="testimonial-author">
-            <img src="https://i.pravatar.cc/60?img=47" alt="Priya Sharma" loading="lazy" />
-            <div>
-              <strong>Priya Sharma</strong>
-              <span>Marketing Director, BloomRetail</span>
+            <!-- Honeypot field to filter spam bots; hidden from people and screen readers. -->
+            <div class="hp" aria-hidden="true">
+              <label for="company_website">Leave this empty</label>
+              <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
             </div>
-          </div>
-          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        </div>
 
-        <!-- Testimonial 3 -->
-        <div class="testimonial-card reveal">
-          <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
-          <p class="testimonial-text">
-            "The custom ERP system SVN Nexus built for us has transformed our operations.
-            It's intuitive, fast, and perfectly aligned with our workflows. Best tech investment we've made."
-          </p>
-          <div class="testimonial-author">
-            <img src="https://i.pravatar.cc/60?img=33" alt="Amit Kulkarni" loading="lazy" />
-            <div>
-              <strong>Amit Kulkarni</strong>
-              <span>Operations Head, LogiFlow Solutions</span>
-            </div>
-          </div>
-          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== CONTACT SECTION ========== -->
-  <section class="contact section-pad bg-light" id="contact">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Get In Touch</span>
-        <h2 class="section-title">Let's Build Something <span class="gradient-text">Great Together</span></h2>
-        <p class="section-desc">Have a project in mind or need a consultation? Reach out — we'd love to hear from you.</p>
-      </div>
-      <div class="contact-grid">
-
-        <!-- Contact Info -->
-        <div class="contact-info reveal">
-          <div class="contact-info-item">
-            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-            <div>
-              <strong>Email Us</strong>
-              <a href="mailto:svnnexussolutions@gmail.com">svnnexussolutions@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-info-item">
-            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-            <div>
-              <strong>Call Us</strong>
-              <a href="tel:+911234567890">+91 6300966077</a>
-            </div>
-          </div>
-          <div class="contact-info-item">
-            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-            <div>
-              <strong>Our Office</strong>
-              <span>Hyderabad, Telangana, India</span>
-            </div>
-          </div>
-          <div class="contact-info-item">
-            <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
-            <div>
-              <strong>Working Hours</strong>
-              <span>Mon – Sat: 9:00 AM – 7:00 PM IST</span>
-            </div>
-          </div>
-          <div class="contact-social">
-            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          </div>
-        </div>
-
-        <!-- Contact Form -->
-        <div class="contact-form-wrap reveal reveal-right">
-          <form class="contact-form" id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Full Name <span class="required">*</span></label>
-                <input type="text" id="name" name="name" placeholder="John Doe" required />
-                <span class="error-msg" id="nameError"></span>
-              </div>
-              <div class="form-group">
-                <label for="email">Email Address <span class="required">*</span></label>
-                <input type="email" id="email" name="email" placeholder="john@example.com" required />
-                <span class="error-msg" id="emailError"></span>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" />
-                <span class="error-msg" id="phoneError"></span>
-              </div>
-              <div class="form-group">
-                <label for="service">Service Interested In <span class="required">*</span></label>
-                <select id="service" name="service" required>
-                  <option value="" disabled selected>Select a service</option>
-                  <option value="web-app">Web Application Development</option>
-                  <option value="mobile-app">Mobile App Development</option>
-                  <option value="custom-software">Custom Software Solutions</option>
-                  <option value="seo">SEO Services</option>
-                  <option value="social-media">Social Media Marketing</option>
-                  <option value="paid-ads">Paid Advertising</option>
-                  <option value="content">Content Strategy</option>
-                  <option value="consulting">Tech Consulting</option>
-                  <option value="other">Other</option>
-                </select>
-                <span class="error-msg" id="serviceError"></span>
-              </div>
-            </div>
-            <div class="form-group full-width">
-              <label for="message">Message <span class="required">*</span></label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
-              <span class="error-msg" id="messageError"></span>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full">
-              Send Message <i class="fa-solid fa-paper-plane"></i>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              <span class="btn-label">Get my free strategy call</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </button>
-            <div class="form-success" id="formSuccess">
-              <i class="fa-solid fa-circle-check"></i> Thank you! We'll get back to you within 24 hours.
-            </div>
+            <p class="form-note">No spam, no pushy sales. We reply within one business day.</p>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
+      </div>
+    </section>
 
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand" aria-label="SVN Nexus home">
+          <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#4F46E5"/>
+            <path d="M9 21.5 16 9l7 12.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="21.5" r="2.3" fill="#A5F3FC"/>
+          </svg>
+          <span class="brand-name">SVN Nexus</span>
+        </a>
+        <p>Fast, SEO-ready websites and online stores that help growing businesses win more customers.</p>
+        <!-- [PLACEHOLDER: Replace each href with your real social profile URL, or delete the ones you don't use.] -->
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/company/PLACEHOLDER-your-company" aria-label="SVN Nexus on LinkedIn" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="https://www.instagram.com/PLACEHOLDER-your-handle" aria-label="SVN Nexus on Instagram" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://github.com/PLACEHOLDER-your-org" aria-label="SVN Nexus on GitHub" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Services">
+        <h2 class="footer-h">Services</h2>
+        <ul>
+          <li><a href="#services">Custom Web Development</a></li>
+          <li><a href="#services">E-Commerce Stores</a></li>
+          <li><a href="#services">Website Redesigns</a></li>
+          <li><a href="#services">SEO &amp; Speed Optimization</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Company">
+        <h2 class="footer-h">Company</h2>
+        <ul>
+          <li><a href="#work">Case studies</a></li>
+          <li><a href="#process">Our process</a></li>
+          <li><a href="#reviews">Client reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-h">Get in touch</h2>
+        <address>
+          <ul class="footer-contact">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:svnnexussolutions@gmail.com">svnnexussolutions@gmail.com</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+916300966077">+91 63009 66077</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>[PLACEHOLDER: Street address], Hyderabad, Telangana, India</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat, 9 AM – 7 PM IST</span></li>
+          </ul>
+        </address>
       </div>
     </div>
-  </section>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="footer-top">
-      <div class="container footer-grid">
-        <!-- Brand -->
-        <div class="footer-brand">
-          <a href="#home" class="nav-logo">
-            <span class="logo-icon"><i class="fa-solid fa-hexagon-nodes"></i></span>
-            <span class="logo-text">SVN <span class="accent">Nexus</span></span>
-          </a>
-          <p>Empowering businesses with innovative software and smart digital strategies since 2016.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          </div>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="footer-col">
-          <h5>Quick Links</h5>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <!-- Services -->
-        <div class="footer-col">
-          <h5>Services</h5>
-          <ul>
-            <li><a href="#services">Web App Development</a></li>
-            <li><a href="#services">Mobile Apps</a></li>
-            <li><a href="#services">Custom Software</a></li>
-            <li><a href="#services">SEO Services</a></li>
-            <li><a href="#services">Paid Advertising</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact -->
-        <div class="footer-col">
-          <h5>Contact</h5>
-          <ul class="footer-contact-list">
-            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:team@svnnexus.com">team@svnnexus.com</a></li>
-            <li><i class="fa-solid fa-phone"></i> <a href="tel:+91 630096677">+91 6300966077</a></li>
-            <li><i class="fa-solid fa-location-dot"></i> Hyderabad, Telangana, India</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <p>© <span id="year"></span> SVN Nexus Private Limited. All rights reserved.</p>
-        <div class="footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-        </div>
-      </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> SVN Nexus Private Limited. All rights reserved.</p>
+      <!-- [PLACEHOLDER: Link these to your real Privacy Policy and Terms pages.] -->
+      <ul class="legal">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+      </ul>
     </div>
   </footer>
 
-  <!-- Back to Top Button -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fa-solid fa-chevron-up"></i>
-  </button>
+  <!-- Floating quick-chat button (mobile + desktop) -->
+  <a class="chat-fab" href="https://wa.me/916300966077?text=Hi%20SVN%20Nexus%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" aria-label="Chat with SVN Nexus on WhatsApp" data-cta="whatsapp-fab">
+    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
