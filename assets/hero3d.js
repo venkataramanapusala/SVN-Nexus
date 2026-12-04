@@ -8,6 +8,10 @@
      module lazy-loads Three.js (self-hosted), builds the same laptop + phone scene
      framed exactly like the static image, cross-fades to it, then animates:
      gentle float, slow sway and a tilt that follows the mouse.
+   - Both screens show a live, animated clothing store (assets/hero-store.js):
+     garments slide along a rail in turn. Where the 3D scene doesn't run
+     (phones, no WebGL), hero-screens.js animates the same store as overlays
+     on the static image instead. Reduced-motion users get the still image.
    - Rendering pauses when the hero is off screen or the tab is hidden.
    ========================================================================== */
 
@@ -36,15 +40,26 @@ function whenIdle(fn) {
   else window.addEventListener('load', run, { once: true });
 }
 
-if (container && fallbackImg && wideEnough && !reducedMotion && !saveData && webglAvailable()) {
-  whenIdle(() => { mount().catch(() => { /* keep the static image */ }); });
+function mountFlatScreens() {
+  import('./hero-screens.js')
+    .then(({ mountScreens }) => mountScreens(container, fallbackImg))
+    .catch(() => { /* keep the static image */ });
+}
+
+if (container && fallbackImg && !reducedMotion) {
+  if (wideEnough && !saveData && webglAvailable()) {
+    whenIdle(() => { mount().catch(mountFlatScreens); });
+  } else {
+    whenIdle(mountFlatScreens);
+  }
 }
 
 async function mount() {
-  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }] = await Promise.all([
+  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }, { createStoreScreen }] = await Promise.all([
     import(`${VENDOR}three.module.min.js`),
     import(`${VENDOR}RoundedBoxGeometry.js`),
     import(`${VENDOR}RoomEnvironment.js`),
+    import('./hero-store.js'),
   ]);
 
   /* ---------- Renderer & canvas (same box as the static image) ---------- */
@@ -77,19 +92,20 @@ async function mount() {
   camera.lookAt(0.45, 0.95, 0.1);
   camera.setViewOffset(FULL_W, FULL_H, CROP.x - MARGIN, CROP.y - MARGIN, CROP.w + 2 * MARGIN, CROP.h + 2 * MARGIN);
 
-  /* ---------- Textures ---------- */
-  const loader = new THREE.TextureLoader();
-  const loadTex = (url) => new Promise((resolve, reject) => {
-    loader.load(url, (t) => {
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-      resolve(t);
-    }, undefined, reject);
-  });
-  const [laptopTex, phoneTex] = await Promise.all([
-    loadTex('assets/work/case-clinic.jpg'),
-    loadTex('assets/hero-phone.jpg'),
-  ]);
+  /* ---------- Screen textures: live 2D canvases (animated store) ---------- */
+  const laptopScreen = createStoreScreen('laptop', 1280);
+  const phoneScreen = createStoreScreen('phone', 400);
+  laptopScreen.render(0);
+  phoneScreen.render(0);
+  const canvasTex = (c) => {
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    return t;
+  };
+  const laptopTex = canvasTex(laptopScreen.canvas);
+  const phoneTex = canvasTex(phoneScreen.canvas);
+  let lastScreenT = 0;
 
   /* ---------- Materials ---------- */
   const alu = new THREE.MeshPhysicalMaterial({ color: 0x5b606a, metalness: 1, roughness: 0.38, clearcoat: 0.2, clearcoatRoughness: 0.5 });
@@ -254,6 +270,15 @@ async function mount() {
     phone.position.y = PHONE_POS.y + ease * (Math.sin(t * 1.2 + 1.2) * 0.07 + 0.04);
     phone.rotation.y = PHONE_ROT.y + ease * (Math.sin(t * 0.6) * 0.08 - current.x * 0.1);
     phone.rotation.z = ease * Math.sin(t * 0.8) * 0.025;
+
+    // Redraw the store screens at ~30 fps.
+    if (t - lastScreenT >= 1 / 30) {
+      lastScreenT = t;
+      laptopScreen.render(t);
+      phoneScreen.render(t);
+      laptopTex.needsUpdate = true;
+      phoneTex.needsUpdate = true;
+    }
 
     renderer.render(scene, camera);
 

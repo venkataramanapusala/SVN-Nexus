@@ -1159,3 +1159,25 @@ p { text-wrap: pretty; }
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50%      { transform: translateY(-10px) rotate(-0.6deg); }
 }
+
+/* Live store screens over the static hero image (phones / no WebGL) */
+.hero-screens {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s var(--ease);
+}
+.hero-screens.is-live { opacity: 1; }
+.hero-screen-clip { position: absolute; inset: 0; }
+.hero-screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
+}
+.hero-visual.is-3d .hero-screens { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visual:not(.is-3d) .hero-screens { animation: device-float 7s ease-in-out infinite; }
+}
