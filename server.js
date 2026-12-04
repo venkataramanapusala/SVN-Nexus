@@ -10,6 +10,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const PORT = process.env.PORT || 8080;
 const ROOT = __dirname;
@@ -40,6 +41,21 @@ function cacheHeader(ext) {
   return 'public, max-age=604800';
 }
 
+// Text assets are compressed (Brotli or gzip) and cached in memory per file version.
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.svg', '.xml', '.txt', '.webmanifest']);
+const compressedCache = new Map();
+
+function compressed(filePath, mtimeMs, content, encoding) {
+  const key = `${filePath}|${mtimeMs}|${encoding}`;
+  if (!compressedCache.has(key)) {
+    const out = encoding === 'br'
+      ? zlib.brotliCompressSync(content, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } })
+      : zlib.gzipSync(content, { level: 9 });
+    compressedCache.set(key, out);
+  }
+  return compressedCache.get(key);
+}
+
 const server = http.createServer((req, res) => {
   const requestedPath = decodeURIComponent(req.url.split('?')[0]);
   let filePath = path.join(ROOT, requestedPath === '/' ? 'index.html' : requestedPath);
@@ -52,9 +68,11 @@ const server = http.createServer((req, res) => {
   }
 
   fs.stat(filePath, (err, stats) => {
+    let mtimeMs = stats && stats.isFile() ? stats.mtimeMs : 0;
     if (err || !stats.isFile()) {
       // Fall back to index.html for unknown routes (simple SPA-friendly behavior).
       filePath = path.join(ROOT, 'index.html');
+      mtimeMs = 0;
     }
 
     const ext = path.extname(filePath).toLowerCase();
@@ -66,13 +84,25 @@ const server = http.createServer((req, res) => {
         res.end('Internal Server Error');
         return;
       }
-      res.writeHead(200, {
+      const headers = {
         'Content-Type': contentType,
         'Cache-Control': cacheHeader(ext),
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
-      });
-      res.end(content);
+        'Vary': 'Accept-Encoding',
+      };
+      let body = content;
+      const accept = String(req.headers['accept-encoding'] || '');
+      if (COMPRESSIBLE.has(ext) && content.length > 1024) {
+        const encoding = /\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : null;
+        if (encoding) {
+          body = compressed(filePath, mtimeMs, content, encoding);
+          headers['Content-Encoding'] = encoding;
+        }
+      }
+      headers['Content-Length'] = body.length;
+      res.writeHead(200, headers);
+      res.end(req.method === 'HEAD' ? undefined : body);
     });
   });
 });

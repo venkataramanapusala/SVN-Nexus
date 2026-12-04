@@ -1109,3 +1109,53 @@ p { text-wrap: pretty; }
 .faq-item[open] .faq-icon::before, .faq-item[open] .faq-icon::after { background: #fff; }
 .faq-item[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
 .faq-item p { padding: 0 var(--s-5) var(--s-5); color: var(--body); max-width: 65ch; }
+
+/* Client names (trust bar) */
+.client-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-4) var(--s-8);
+  margin-top: var(--s-5);
+}
+.client-wm {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  opacity: .82;
+  transition: opacity .2s var(--ease), color .2s var(--ease);
+}
+.client-wm:hover { opacity: 1; color: var(--accent); }
+.stack-label {
+  margin-top: var(--s-6);
+  text-align: center;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stack-label + .logo-row { margin-top: var(--s-3); }
+
+/* Interactive 3D hero canvas (assets/hero3d.js) */
+.hero-canvas {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .9s var(--ease);
+}
+.hero-visual.is-3d .hero-canvas { opacity: 1; }
+.hero-visual.is-3d .hero-device { opacity: 0; transition: opacity .9s var(--ease); transform: none; }
+.hero-visual .float-card { z-index: 2; }
+
+/* Phones and no-WebGL: gentle float on the static render */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visual:not(.is-3d) .hero-device { animation: device-float 7s ease-in-out infinite; }
+}
+@keyframes device-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(-0.6deg); }
+}
