@@ -5,7 +5,6 @@ Search the repo for `PLACEHOLDER` to find every spot. Nothing below should go li
 ## Must replace before launch
 | What | Where |
 |---|---|
-| Live domain (canonical, `og:url`, `og:image`, JSON-LD `@id`/`url`) — currently `https://www.svnnexus.com/` | `index.html` `<head>`, `robots.txt`, `sitemap.xml` |
 | Client logos (5) | `index.html` → Trust bar (`.logo-row`) |
 | Metrics: 95+ PageSpeed, 50+ projects, 2.1× enquiries, 98% on time | `index.html` → Trust bar (`.metrics`) |
 | Review rating (4.9/5) and review count, plus link to Google/Clutch reviews | `index.html` → `.rating-badge` |

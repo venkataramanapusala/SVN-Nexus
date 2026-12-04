@@ -1,5 +1,4 @@
-# [PLACEHOLDER: replace https://www.svnnexus.com with your live domain]
 User-agent: *
 Allow: /
 
-Sitemap: https://www.svnnexus.com/sitemap.xml
+Sitemap: https://svnnexus.com/sitemap.xml

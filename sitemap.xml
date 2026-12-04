@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- [PLACEHOLDER: replace https://www.svnnexus.com with your live domain; add /privacy and /terms once those pages exist] -->
+<!-- [PLACEHOLDER: add /privacy and /terms once those pages exist] -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.svnnexus.com/</loc>
+    <loc>https://svnnexus.com/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
