@@ -38,17 +38,17 @@ A single-page, conversion-focused agency site in plain HTML, CSS and vanilla JS 
 | Section | Purpose |
 |---|---|
 | Sticky header | Logo, 4 links (Services, Work, Process, Reviews), "Book a Free Strategy Call" |
-| Hero | Outcome-led headline, primary CTA, PageSpeed/leads mockup built in HTML/CSS |
-| Trust bar | Client logos, key metrics, star-rating badge |
+| Hero | Outcome-led headline, primary CTA, 3D device render (`assets/hero-3d-devices.webp`) |
+| Trust bar | Tech stack, delivery commitments, industries served |
 | Services | 4 benefit-led cards; each CTA pre-selects the project type in the form |
-| Case studies | Problem → Solution → Result grid |
+| Sample work | Concept builds by industry: challenge, approach, goal |
 | Process | 4-step timeline plus guarantees |
-| Testimonials | Quote cards with name, role, company |
+| FAQ | Six common questions, with FAQPage structured data |
 | Contact | Closing CTA, 4-field form with validation, WhatsApp and email |
 
 **SEO & performance:** semantic HTML5 with one `<h1>`, full meta + Open Graph + Twitter tags, canonical URL, JSON-LD (`Organization`, `ProfessionalService`, `WebSite`, `WebPage`), `robots.txt`, `sitemap.xml`, inline SVG icons (no icon font), lazy-loaded images with fixed dimensions, reduced-motion support, cache headers in `server.js`.
 
-**Before going live:** work through [`PLACEHOLDERS.md`](PLACEHOLDERS.md).
+**Adding real clients later:** see [`ADDING-REAL-CLIENTS.md`](ADDING-REAL-CLIENTS.md).
 
 ---
 
