@@ -99,7 +99,7 @@
   updateHeader();
   updateActive();
 
-  /* ---------- Reveal on scroll + hero score rings ---------- */
+  /* ---------- Reveal on scroll ---------- */
   const revealEls = $$('.reveal');
   // Stagger siblings inside the same grid.
   revealEls.forEach((el) => {

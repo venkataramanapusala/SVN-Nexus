@@ -27,7 +27,6 @@
   <meta name="twitter:title" content="SVN Nexus | Fast, Lead-Generating Websites" />
   <meta name="twitter:description" content="Custom web development, e-commerce, redesigns and SEO built for speed, rankings and ROI." />
   <meta name="twitter:image" content="https://svnnexus.com/assets/og-image.jpg" />
-  <!-- [PLACEHOLDER: Add <meta name="twitter:site" content="@yourhandle" /> once you have an X/Twitter account.] -->
 
   <!-- ============ Icons ============ -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -59,11 +58,6 @@
         },
         "email": "svnnexussolutions@gmail.com",
         "telephone": "+91-6300966077",
-        "sameAs": [
-          "https://www.linkedin.com/company/PLACEHOLDER-your-company",
-          "https://www.instagram.com/PLACEHOLDER-your-handle",
-          "https://github.com/PLACEHOLDER-your-org"
-        ],
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "sales",
@@ -88,10 +82,8 @@
         "currenciesAccepted": "INR, USD",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "PLACEHOLDER: Street address",
           "addressLocality": "Hyderabad",
           "addressRegion": "Telangana",
-          "postalCode": "PLACEHOLDER: PIN code",
           "addressCountry": "IN"
         },
         "areaServed": [
@@ -136,7 +128,8 @@
         "about": { "@id": "https://svnnexus.com/#business" },
         "primaryImageOfPage": "https://svnnexus.com/assets/og-image.jpg",
         "inLanguage": "en-IN"
-      }
+      },
+      {"@type": "FAQPage", "@id": "https://svnnexus.com/#faq", "mainEntity": [{"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what you need. After a free 30-minute call you get a fixed-price proposal within 48 hours, and that price doesn't change unless you change the scope."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most business websites launch in 4 to 6 weeks. Online stores and larger builds take longer, and your proposal includes a firm launch date."}}, {"@type": "Question", "name": "Can I update the website myself?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We set up an easy content editor and walk your team through it, so you can change text, images and offers without calling a developer."}}, {"@type": "Question", "name": "Will a redesign hurt my Google rankings?", "acceptedAnswer": {"@type": "Answer", "text": "Not when it's done properly. We map every old page to its new address with 301 redirects, keep the content that ranks, and monitor your rankings after launch."}}, {"@type": "Question", "name": "Do you work with businesses outside Hyderabad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We work with businesses across India and abroad over video calls, WhatsApp and email, with weekly updates and a live preview link."}}, {"@type": "Question", "name": "What happens after launch?", "acceptedAnswer": {"@type": "Answer", "text": "You get 30 days of support for fixes and small changes. After that, we can keep maintaining and improving the site if you'd like us to."}}]}
     ]
   }
   </script>
@@ -191,12 +184,11 @@
           <li><a href="#services">Services</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#process">Process</a></li>
-          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
         <a href="#contact" class="btn btn-primary nav-cta-mobile" data-cta="nav-mobile">Book a Free Strategy Call</a>
       </nav>
 
-      <!-- [PLACEHOLDER: If you use Calendly / Cal.com, swap href="#contact" for your booking link on every "Book a Free Strategy Call" button.] -->
       <a href="#contact" class="btn btn-primary nav-cta" data-cta="nav">Book a Free Strategy Call</a>
 
       <button class="menu-toggle" id="menuToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
@@ -228,7 +220,7 @@
               Book a Free Strategy Call
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
-            <a href="#work" class="btn btn-ghost btn-lg">See client results</a>
+            <a href="#work" class="btn btn-ghost btn-lg">See sample work</a>
           </div>
           <ul class="hero-assurances">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>30-minute call, no obligation</li>
@@ -237,39 +229,19 @@
           </ul>
         </div>
 
-        <!-- Hero visual: pure HTML/CSS product mockup (crisp at any size, zero image weight).
-             [PLACEHOLDER: Optionally replace .browser with a real screenshot of your best project:
-             <img src="assets/hero-project.webp" width="1200" height="800" alt="Homepage of [Client] website built by SVN Nexus" fetchpriority="high" />] -->
-        <div class="hero-visual" aria-hidden="true">
-          <div class="browser">
-            <div class="browser-bar">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <span class="url">pagespeed.web.dev / your-new-site.com</span>
-            </div>
-            <div class="browser-body">
-              <div class="scores">
-                <div class="score" style="--v:99"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9"/><circle class="arc" cx="18" cy="18" r="15.9"/></svg><b>99</b><small>Performance</small></div>
-                <div class="score" style="--v:100"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9"/><circle class="arc" cx="18" cy="18" r="15.9"/></svg><b>100</b><small>Accessibility</small></div>
-                <div class="score" style="--v:100"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9"/><circle class="arc" cx="18" cy="18" r="15.9"/></svg><b>100</b><small>Best Practices</small></div>
-                <div class="score" style="--v:100"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9"/><circle class="arc" cx="18" cy="18" r="15.9"/></svg><b>100</b><small>SEO</small></div>
-              </div>
-              <div class="vitals">
-                <div><span>Largest Contentful Paint</span><strong>0.8 s</strong></div>
-                <div><span>Interaction to Next Paint</span><strong>64 ms</strong></div>
-                <div><span>Cumulative Layout Shift</span><strong>0.01</strong></div>
-              </div>
-            </div>
-          </div>
-          <div class="float-card float-leads">
-            <span class="fc-label">Inbound leads / month</span>
-            <span class="fc-value">+45%</span>
-            <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none"><path d="M0 30 L20 27 L40 28 L60 20 L80 16 L100 9 L120 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="float-card float-rank">
-            <span class="fc-label">Google ranking</span>
-            <span class="fc-value">#3 → #1</span>
-          </div>
-        </div>
+        <figure class="hero-visual">
+          <img class="hero-device"
+               src="assets/hero-3d-devices.webp"
+               srcset="assets/hero-3d-devices-720.webp 720w, assets/hero-3d-devices.webp 1234w"
+               sizes="(min-width: 1024px) 600px, 92vw"
+               width="1234" height="989"
+               fetchpriority="high" decoding="async"
+               alt="3D render of a laptop showing a dental clinic website with online booking, beside a phone showing a fast mobile online store, both designed by SVN Nexus" />
+          <figcaption class="float-card float-speed">
+            <span class="fc-label">Every build targets</span>
+            <span class="fc-value">95+ PageSpeed</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -278,46 +250,45 @@
          ===================================================================== -->
     <section class="trust" aria-labelledby="trust-title">
       <div class="container">
-        <h2 id="trust-title" class="trust-title">Trusted by founders and marketing teams across India, the UAE and the US</h2>
+        <h2 id="trust-title" class="trust-title">Built on the platforms growing businesses already trust</h2>
 
-        <!-- [PLACEHOLDER: Replace these text wordmarks with real client logos (SVG preferred), e.g.
-             <img src="assets/logos/client.svg" alt="Client name logo" width="120" height="32" loading="lazy" />
-             Only show logos you have permission to use.] -->
-        <ul class="logo-row" aria-label="Client logos">
-          <li class="logo-wm wm-1">[PLACEHOLDER: Client 1]</li>
-          <li class="logo-wm wm-2">[PLACEHOLDER: Client 2]</li>
-          <li class="logo-wm wm-3">[PLACEHOLDER: Client 3]</li>
-          <li class="logo-wm wm-4">[PLACEHOLDER: Client 4]</li>
-          <li class="logo-wm wm-5">[PLACEHOLDER: Client 5]</li>
+        <ul class="logo-row" aria-label="Technologies we build with">
+          <li class="logo-wm">React</li>
+          <li class="logo-wm">Next.js</li>
+          <li class="logo-wm">Node.js</li>
+          <li class="logo-wm">Shopify</li>
+          <li class="logo-wm">WordPress</li>
+          <li class="logo-wm">WooCommerce</li>
         </ul>
 
-        <!-- [PLACEHOLDER: Confirm every metric below is accurate for your agency before going live.] -->
         <dl class="metrics">
           <div class="metric">
-            <dt>Average PageSpeed score</dt>
+            <dt>Mobile PageSpeed target</dt>
             <dd>95+</dd>
           </div>
           <div class="metric">
-            <dt>Projects delivered</dt>
-            <dd>50+</dd>
+            <dt>Reply time on every enquiry</dt>
+            <dd>&lt;24h</dd>
           </div>
           <div class="metric">
-            <dt>Average lift in enquiries</dt>
-            <dd>2.1×</dd>
+            <dt>Typical launch timeline</dt>
+            <dd>4–6 wks</dd>
           </div>
           <div class="metric">
-            <dt>Projects launched on time</dt>
-            <dd>98%</dd>
+            <dt>Code and content ownership</dt>
+            <dd>100%</dd>
           </div>
         </dl>
 
-        <!-- [PLACEHOLDER: Link to your Google Business Profile / Clutch reviews and set your real rating and review count.] -->
-        <a class="rating-badge" href="#reviews">
-          <span class="stars" aria-hidden="true">
-            <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
-          </span>
-          <span><strong>4.9 / 5</strong> average rating from <strong>[PLACEHOLDER: 30+]</strong> verified client reviews</span>
-        </a>
+        <p class="industries">
+          <span>Websites for</span>
+          <span class="chip">Clinics &amp; healthcare</span>
+          <span class="chip">Retail &amp; D2C brands</span>
+          <span class="chip">Startups &amp; SaaS</span>
+          <span class="chip">Real estate</span>
+          <span class="chip">Education</span>
+          <span class="chip">Local services</span>
+        </p>
       </div>
     </section>
 
@@ -396,60 +367,58 @@
       <div class="container">
         <header class="section-head section-head-split">
           <div>
-            <p class="eyebrow">Selected work</p>
-            <h2 id="work-title">Real business problems, measurable results</h2>
+            <p class="eyebrow">Sample work</p>
+            <h2 id="work-title">See what we'd build for your industry</h2>
           </div>
-          <p class="section-lead">Every project starts with a number we want to move. Here's what that looks like in practice.</p>
+          <p class="section-lead">These concept builds show how we design for three common business types. Each one is engineered around a single measurable goal.</p>
         </header>
 
-        <!-- [PLACEHOLDER: Replace all three case studies (client name, industry, copy, metrics and screenshot) with your real projects.
-             Screenshots: 1200×750 JPG/WebP in assets/work/.] -->
         <div class="work-grid">
           <article class="case reveal">
             <figure class="case-media">
               <img src="assets/work/case-clinic.jpg" width="1200" height="750" loading="lazy" decoding="async"
-                   alt="Redesigned homepage of a multi-location dental clinic with an online appointment booking widget" />
+                   alt="Concept homepage for a multi-location dental clinic with an online appointment booking widget" />
             </figure>
             <div class="case-body">
-              <p class="case-meta"><span class="tag">Healthcare</span> Website redesign</p>
-              <h3>[PLACEHOLDER: BrightSmile Dental Clinics]</h3>
+              <p class="case-meta"><span class="tag">Healthcare</span> Concept build</p>
+              <h3>Dental clinic website</h3>
               <dl class="psr">
-                <div><dt>Problem</dt><dd>A slow, dated site with no online booking. Patients were calling competitors instead.</dd></div>
-                <div><dt>Solution</dt><dd>Mobile-first redesign, instant online booking and local SEO pages for each branch.</dd></div>
+                <div><dt>Challenge</dt><dd>Patients compare clinics on their phones and book whichever one makes it easiest.</dd></div>
+                <div><dt>Approach</dt><dd>Mobile-first design, instant online booking and local SEO pages for every branch.</dd></div>
               </dl>
-              <p class="case-result"><strong>+45%</strong> appointment requests in 90 days</p>
+              <p class="case-result"><span>Designed to grow</span><strong>Online appointment bookings</strong></p>
             </div>
           </article>
 
           <article class="case reveal">
             <figure class="case-media">
               <img src="assets/work/case-store.jpg" width="1200" height="750" loading="lazy" decoding="async"
-                   alt="Product page of a handcrafted home décor online store with a streamlined add-to-cart and checkout" />
+                   alt="Concept product page for a handcrafted home décor online store with a streamlined add-to-cart and UPI checkout" />
             </figure>
             <div class="case-body">
-              <p class="case-meta"><span class="tag">D2C retail</span> E-commerce build</p>
-              <h3>[PLACEHOLDER: Kaari Home Décor]</h3>
+              <p class="case-meta"><span class="tag">D2C retail</span> Concept build</p>
+              <h3>Home décor online store</h3>
               <dl class="psr">
-                <div><dt>Problem</dt><dd>A 6-second mobile load time and a 5-step checkout were losing 7 in 10 carts.</dd></div>
-                <div><dt>Solution</dt><dd>Headless Shopify storefront, one-page checkout with UPI, and image optimization.</dd></div>
+                <div><dt>Challenge</dt><dd>Slow product pages and long checkouts are where most online sales are lost.</dd></div>
+                <div><dt>Approach</dt><dd>A fast storefront, one-page checkout with UPI and Razorpay, and optimized product images.</dd></div>
               </dl>
-              <p class="case-result"><strong>2.3×</strong> online revenue, cart abandonment down 38%</p>
+              <p class="case-result"><span>Designed to grow</span><strong>Online sales and order value</strong></p>
             </div>
           </article>
 
           <article class="case reveal">
             <figure class="case-media">
               <img src="assets/work/case-saas.jpg" width="1200" height="750" loading="lazy" decoding="async"
-                   alt="Marketing website for a B2B logistics software company showing a demo request form above the fold" />
+                   alt="Concept marketing website for a B2B logistics software company with a demo request form above the fold" />
             </figure>
             <div class="case-body">
-              <p class="case-meta"><span class="tag">B2B SaaS</span> SEO &amp; speed</p>
-              <h3>[PLACEHOLDER: FleetLine Logistics]</h3>
+              <p class="case-meta"><span class="tag">B2B SaaS</span> Concept build</p>
+              <h3>Software company website</h3>
               <dl class="psr">
-                <div><dt>Problem</dt><dd>Great product, invisible on Google, and a PageSpeed score of 38.</dd></div>
-                <div><dt>Solution</dt><dd>Core Web Vitals rebuild, technical SEO, schema and 20 intent-led landing pages.</dd></div>
+                <div><dt>Challenge</dt><dd>Great B2B products often stay invisible on Google and lose visitors to slow pages.</dd></div>
+                <div><dt>Approach</dt><dd>A Core Web Vitals-first build with technical SEO, schema and intent-led landing pages.</dd></div>
               </dl>
-              <p class="case-result"><strong>+180%</strong> organic traffic, PageSpeed 38 → 98</p>
+              <p class="case-result"><span>Designed to grow</span><strong>Organic traffic and demo requests</strong></p>
             </div>
           </article>
         </div>
@@ -494,7 +463,6 @@
           </li>
         </ol>
 
-        <!-- [PLACEHOLDER: Confirm these guarantees match the commitments you are willing to make.] -->
         <ul class="promises">
           <li>
             <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
@@ -513,57 +481,41 @@
     </section>
 
     <!-- =====================================================================
-         7. TESTIMONIALS
+         7. FAQ
          ===================================================================== -->
-    <section class="section section-alt" id="reviews" aria-labelledby="reviews-title">
-      <div class="container">
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
         <header class="section-head">
-          <p class="eyebrow">Client reviews</p>
-          <h2 id="reviews-title">Business owners who stopped worrying about their website</h2>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions business owners ask us</h2>
+          <p class="section-lead">Straight answers before you book a call. Anything else, just ask on WhatsApp.</p>
         </header>
 
-        <!-- [PLACEHOLDER: Replace every quote, name, role and company with real, permission-granted client testimonials.
-             Optional: swap the initials avatar for a real photo:
-             <img src="assets/clients/name.jpg" width="48" height="48" alt="Photo of [Name]" loading="lazy" />] -->
-        <div class="reviews-grid">
-          <figure class="card review reveal">
-            <div class="stars" role="img" aria-label="Rated 5 out of 5">
-              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
-            </div>
-            <blockquote>
-              <p>“Our old site looked like it was built in 2012. Within a month of launching the new one, online bookings were up 45% and patients keep telling us how easy it is to use. Communication was excellent the whole way.”</p>
-            </blockquote>
-            <figcaption class="reviewer">
-              <span class="avatar" aria-hidden="true">CN</span>
-              <span><strong>[PLACEHOLDER: Client Name]</strong><span>[PLACEHOLDER: Founder], [PLACEHOLDER: Company]</span></span>
-            </figcaption>
-          </figure>
-
-          <figure class="card review reveal">
-            <div class="stars" role="img" aria-label="Rated 5 out of 5">
-              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
-            </div>
-            <blockquote>
-              <p>“They treated our store like it was their own business. The new checkout alone paid for the entire project in six weeks. Fixed price, delivered on the exact date they promised.”</p>
-            </blockquote>
-            <figcaption class="reviewer">
-              <span class="avatar" aria-hidden="true">CN</span>
-              <span><strong>[PLACEHOLDER: Client Name]</strong><span>[PLACEHOLDER: Head of E-commerce], [PLACEHOLDER: Company]</span></span>
-            </figcaption>
-          </figure>
-
-          <figure class="card review reveal">
-            <div class="stars" role="img" aria-label="Rated 5 out of 5">
-              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
-            </div>
-            <blockquote>
-              <p>“We went from page four of Google to the top three for our main keywords. Demo requests from organic search have nearly tripled, and the site finally feels as good as our product.”</p>
-            </blockquote>
-            <figcaption class="reviewer">
-              <span class="avatar" aria-hidden="true">CN</span>
-              <span><strong>[PLACEHOLDER: Client Name]</strong><span>[PLACEHOLDER: Marketing Director], [PLACEHOLDER: Company]</span></span>
-            </figcaption>
-          </figure>
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary><h3>How much does a website cost?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>It depends on what you need. After a free 30-minute call you get a fixed-price proposal within 48 hours, and that price doesn't change unless you change the scope.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>How long does it take?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Most business websites launch in 4 to 6 weeks. Online stores and larger builds take longer, and your proposal includes a firm launch date.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Can I update the website myself?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Yes. We set up an easy content editor and walk your team through it, so you can change text, images and offers without calling a developer.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Will a redesign hurt my Google rankings?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Not when it's done properly. We map every old page to its new address with 301 redirects, keep the content that ranks, and monitor your rankings after launch.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Do you work with businesses outside Hyderabad?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Yes. We work with businesses across India and abroad over video calls, WhatsApp and email, with weekly updates and a live preview link.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>What happens after launch?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>You get 30 days of support for fixes and small changes. After that, we can keep maintaining and improving the site if you'd like us to.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -585,7 +537,6 @@
           </ol>
 
           <div class="quick-contact">
-            <!-- [PLACEHOLDER: Confirm this is your WhatsApp Business number (international format, digits only, in the wa.me link).] -->
             <a class="btn btn-whatsapp" href="https://wa.me/916300966077?text=Hi%20SVN%20Nexus%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" data-cta="whatsapp">
               <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
               Chat on WhatsApp
@@ -600,9 +551,8 @@
         </div>
 
         <div class="form-card">
-          <!-- Form delivery:
-               [PLACEHOLDER: Paste your form endpoint (e.g. https://formspree.io/f/xxxxxxx or a Web3Forms URL) into data-endpoint.
-               Until then the form opens the visitor's email app with the enquiry pre-filled, so no lead is ever lost.] -->
+          <!-- Form delivery: set data-endpoint to a Formspree or Web3Forms URL to receive enquiries directly.
+               While it is empty, the form opens the visitor's email app with the enquiry pre-filled. -->
           <form class="contact-form" id="contactForm" action="mailto:svnnexussolutions@gmail.com" method="post" data-endpoint="" novalidate>
             <h3 class="form-title">Tell us about your project</h3>
 
@@ -671,12 +621,6 @@
           <span class="brand-name">SVN Nexus</span>
         </a>
         <p>Fast, SEO-ready websites and online stores that help growing businesses win more customers.</p>
-        <!-- [PLACEHOLDER: Replace each href with your real social profile URL, or delete the ones you don't use.] -->
-        <ul class="socials">
-          <li><a href="https://www.linkedin.com/company/PLACEHOLDER-your-company" aria-label="SVN Nexus on LinkedIn" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-          <li><a href="https://www.instagram.com/PLACEHOLDER-your-handle" aria-label="SVN Nexus on Instagram" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-          <li><a href="https://github.com/PLACEHOLDER-your-org" aria-label="SVN Nexus on GitHub" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
-        </ul>
       </div>
 
       <nav class="footer-col" aria-label="Services">
@@ -694,7 +638,7 @@
         <ul>
           <li><a href="#work">Case studies</a></li>
           <li><a href="#process">Our process</a></li>
-          <li><a href="#reviews">Client reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -705,7 +649,7 @@
           <ul class="footer-contact">
             <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:svnnexussolutions@gmail.com">svnnexussolutions@gmail.com</a></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+916300966077">+91 63009 66077</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>[PLACEHOLDER: Street address], Hyderabad, Telangana, India</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Hyderabad, Telangana, India</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat, 9 AM – 7 PM IST</span></li>
           </ul>
         </address>
@@ -714,11 +658,7 @@
 
     <div class="container footer-bottom">
       <p>© <span id="year">2026</span> SVN Nexus Private Limited. All rights reserved.</p>
-      <!-- [PLACEHOLDER: Link these to your real Privacy Policy and Terms pages.] -->
-      <ul class="legal">
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/terms">Terms of Service</a></li>
-      </ul>
+      <p>Fast, SEO-ready websites built in Hyderabad.</p>
     </div>
   </footer>
 
