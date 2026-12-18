@@ -8,9 +8,10 @@
      module lazy-loads Three.js (self-hosted), builds the same laptop + phone scene
      framed exactly like the static image, cross-fades to it, then animates:
      gentle float, slow sway and a tilt that follows the mouse.
-   - Both screens show a live, animated clothing store (assets/hero-store.js):
-     garments slide along a rail in turn. Where the 3D scene doesn't run
-     (phones, no WebGL), hero-screens.js animates the same store as overlays
+   - Both screens show live, animated sample sites that rotate every ~9 s
+     (assets/hero-showcase.js): a clothing store, a café, a hospital and an
+     electronics store. Where the 3D scene doesn't run
+     (phones, no WebGL), hero-screens.js animates the same sites as overlays
      on the static image instead. Reduced-motion users get the still image.
    - Rendering pauses when the hero is off screen or the tab is hidden.
    ========================================================================== */
@@ -55,11 +56,11 @@ if (container && fallbackImg && !reducedMotion) {
 }
 
 async function mount() {
-  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }, { createStoreScreen }] = await Promise.all([
+  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }, { createShowcaseScreen, bindSiteCard }] = await Promise.all([
     import(`${VENDOR}three.module.min.js`),
     import(`${VENDOR}RoundedBoxGeometry.js`),
     import(`${VENDOR}RoomEnvironment.js`),
-    import('./hero-store.js'),
+    import('./hero-showcase.js'),
   ]);
 
   /* ---------- Renderer & canvas (same box as the static image) ---------- */
@@ -92,9 +93,10 @@ async function mount() {
   camera.lookAt(0.45, 0.95, 0.1);
   camera.setViewOffset(FULL_W, FULL_H, CROP.x - MARGIN, CROP.y - MARGIN, CROP.w + 2 * MARGIN, CROP.h + 2 * MARGIN);
 
-  /* ---------- Screen textures: live 2D canvases (animated store) ---------- */
-  const laptopScreen = createStoreScreen('laptop', 1280);
-  const phoneScreen = createStoreScreen('phone', 400);
+  /* ---------- Screen textures: live 2D canvases (rotating sample sites) ---------- */
+  const laptopScreen = createShowcaseScreen('laptop', 1280);
+  const phoneScreen = createShowcaseScreen('phone', 400);
+  bindSiteCard(container, laptopScreen);
   laptopScreen.render(0);
   phoneScreen.render(0);
   const canvasTex = (c) => {

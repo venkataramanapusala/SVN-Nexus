@@ -37,6 +37,8 @@ const SWATCHES = ['#7FA383', '#EE7B5F', '#2E4A7D', '#E2A63B', '#262A36'];
 /* Timing: each item holds for HOLD seconds, then the rail slides for MOVE. */
 const HOLD = 2.1;
 const MOVE = 0.9;
+/** How long the showcase stays on this site: three items, ending on the third one's hold. */
+export const SHOW = 2 * (HOLD + MOVE) + HOLD;
 const PERIOD = HOLD + MOVE;
 
 const N = PRODUCTS.length;
