@@ -384,7 +384,7 @@ p { text-wrap: pretty; }
 }
 .hero h1 {
   color: #fff;
-  font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.1rem);
+  font-size: clamp(2.3rem, 1.4rem + 3.2vw, 3.6rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -398,7 +398,7 @@ p { text-wrap: pretty; }
 .hero-sub {
   margin-top: var(--s-5);
   max-width: 56ch;
-  font-size: clamp(1rem, .96rem + .2vw, 1.0625rem);
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
   color: #AEB8C8;
 }
 .hero-actions {
@@ -1023,8 +1023,6 @@ p { text-wrap: pretty; }
 @media (min-width: 1024px) {
   .hero-device { width: 116%; max-width: none; margin-left: -2%; margin-right: -14%; }
 }
-.float-speed { right: 0; bottom: -10%; }
-.float-speed .fc-value { color: #6EE7B7; }
 
 .industries {
   display: flex;
@@ -1176,23 +1174,6 @@ p { text-wrap: pretty; }
 }
 .hero-visual.is-3d .hero-screens { display: none; }
 
-/* "Live sample site" card: names the sample site on the screens (hero-showcase.js) */
-.float-sites { display: none; left: 0; top: -22%; min-width: 220px; animation-delay: -3s; }
-.hero-visual.is-showcase .float-sites { display: grid; }
-.float-sites .fc-value { font-size: 1.05rem; }
-.fs-row { display: flex; align-items: baseline; gap: 10px; }
-.fs-dev { width: 46px; font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #94A3B8; }
-.float-sites .fc-value.is-new { animation: fs-in .45s var(--ease); }
-@keyframes fs-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.fs-dots { display: flex; gap: 5px; margin-top: 6px; }
-.fs-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.25); transition: width .3s var(--ease), background .3s var(--ease); }
-.fs-dots i.is-on { width: 18px; background: #A5B4FC; }
-@media (max-width: 640px) {
-  /* Phones: the cards sit under the devices instead of covering them */
-  .hero-visual { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .hero-visual .float-card { position: relative; inset: auto; animation: none; padding: 10px 14px; }
-  .float-sites .fc-value { font-size: .95rem; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .hero-visual:not(.is-3d) .hero-screens { animation: device-float 7s ease-in-out infinite; }
 }

@@ -8,7 +8,7 @@
    reduced motion.
    ========================================================================== */
 
-import { createShowcaseScreen, bindSiteCard, PHONE_OFFSET } from './hero-showcase.js';
+import { createShowcaseScreen, PHONE_OFFSET } from './hero-showcase.js';
 
 // Screen corners in the 1370×830 static image (top-left, top-right,
 // bottom-left, bottom-right), projected from the same camera as hero3d.js.
@@ -70,7 +70,6 @@ export function mountScreens(container, img) {
   const PH_CSS = { w: 100, h: 225 };
   const lap = createShowcaseScreen('laptop', Math.round(LAP_CSS.w * dpr * 1.25));
   const ph = createShowcaseScreen('phone', Math.round(PH_CSS.w * dpr * 1.25), PHONE_OFFSET);
-  bindSiteCard(container, lap);
 
   const lapClip = document.createElement('div');
   lapClip.className = 'hero-screen-clip';

@@ -56,7 +56,7 @@ if (container && fallbackImg && !reducedMotion) {
 }
 
 async function mount() {
-  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }, { createShowcaseScreen, bindSiteCard, PHONE_OFFSET }] = await Promise.all([
+  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }, { createShowcaseScreen, PHONE_OFFSET }] = await Promise.all([
     import(`${VENDOR}three.module.min.js`),
     import(`${VENDOR}RoundedBoxGeometry.js`),
     import(`${VENDOR}RoomEnvironment.js`),
@@ -96,7 +96,6 @@ async function mount() {
   /* ---------- Screen textures: live 2D canvases (rotating sample sites) ---------- */
   const laptopScreen = createShowcaseScreen('laptop', 1280);
   const phoneScreen = createShowcaseScreen('phone', 400, PHONE_OFFSET);
-  bindSiteCard(container, laptopScreen);
   laptopScreen.render(0);
   phoneScreen.render(0);
   const canvasTex = (c) => {
