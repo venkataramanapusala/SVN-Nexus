@@ -98,26 +98,3 @@ export function createShowcaseScreen(layout, pixelWidth, offset = 0) {
 
   return api;
 }
-
-/** Wires the "Live sample sites" float card in the hero to the laptop screen. */
-export function bindSiteCard(container, laptopApi) {
-  const card = container.querySelector('.float-sites');
-  if (!card) return;
-  const lap = card.querySelector('[data-hero-site="laptop"]');
-  const ph = card.querySelector('[data-hero-site="phone"]');
-  const dots = card.querySelectorAll('.fs-dots i');
-  container.classList.add('is-showcase');
-  laptopApi.onSiteChange = (i, label) => {
-    const j = (i + PHONE_OFFSET) % SITES.length;
-    lap.textContent = label;
-    if (ph) ph.textContent = SITES[j].label;
-    dots.forEach((d, k) => d.classList.toggle('is-on', k === i || k === j));
-    // Restart the fade-in on the new labels.
-    for (const el of [lap, ph]) {
-      if (!el) continue;
-      el.classList.remove('is-new');
-      void el.offsetWidth;
-      el.classList.add('is-new');
-    }
-  };
-}
