@@ -1,13 +1,14 @@
 /* ==========================================================================
-   SVN Nexus — live store screens on the static hero image (phones, no WebGL)
+   SVN Nexus — live sample-site screens on the static hero image (phones, no WebGL)
 
    The static render already shows the store on both screens. Here we lay two
    small 2D canvases exactly over those screens (a CSS matrix3d perspective
-   transform per screen) and animate the clothes rail, so phones get the same
-   rotating products without loading Three.js. Skipped for reduced motion.
+   transform per screen) and play the rotating sample sites (hero-showcase.js),
+   so phones get the same animation without loading Three.js. Skipped for
+   reduced motion.
    ========================================================================== */
 
-import { createStoreScreen } from './hero-store.js';
+import { createShowcaseScreen, bindSiteCard } from './hero-showcase.js';
 
 // Screen corners in the 1234×989 static image (top-left, top-right,
 // bottom-left, bottom-right), projected from the same camera as hero3d.js.
@@ -62,8 +63,9 @@ export function mountScreens(container, img) {
   // CSS size of each canvas before the perspective transform.
   const LAP_CSS = { w: 320, h: 200 };
   const PH_CSS = { w: 100, h: 225 };
-  const lap = createStoreScreen('laptop', Math.round(LAP_CSS.w * dpr * 1.25));
-  const ph = createStoreScreen('phone', Math.round(PH_CSS.w * dpr * 1.25));
+  const lap = createShowcaseScreen('laptop', Math.round(LAP_CSS.w * dpr * 1.25));
+  const ph = createShowcaseScreen('phone', Math.round(PH_CSS.w * dpr * 1.25));
+  bindSiteCard(container, lap);
 
   const lapClip = document.createElement('div');
   lapClip.className = 'hero-screen-clip';

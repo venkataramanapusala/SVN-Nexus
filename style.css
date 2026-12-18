@@ -1178,6 +1178,20 @@ p { text-wrap: pretty; }
   backface-visibility: hidden;
 }
 .hero-visual.is-3d .hero-screens { display: none; }
+
+/* "Live sample site" card: names the sample site on the screens (hero-showcase.js) */
+.float-sites { display: none; left: 0; top: 2%; min-width: 172px; animation-delay: -3s; }
+.hero-visual.is-showcase .float-sites { display: grid; }
+.float-sites .fc-value { font-size: 1.15rem; }
+.float-sites .fc-value.is-new { animation: fs-in .45s var(--ease); }
+@keyframes fs-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fs-dots { display: flex; gap: 5px; margin-top: 6px; }
+.fs-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.25); transition: width .3s var(--ease), background .3s var(--ease); }
+.fs-dots i.is-on { width: 18px; background: #A5B4FC; }
+@media (max-width: 640px) {
+  .float-sites { top: -6%; left: 4px; min-width: 0; padding: 10px 14px; }
+  .float-sites .fc-value { font-size: 1rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .hero-visual:not(.is-3d) .hero-screens { animation: device-float 7s ease-in-out infinite; }
 }
