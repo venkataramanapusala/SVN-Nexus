@@ -378,14 +378,19 @@ p { text-wrap: pretty; }
   display: grid;
   gap: var(--s-4);
   width: 100%;
-  max-width: 1480px;
+  max-width: 1640px;
   margin: 0 auto;
   padding: 0 var(--s-4);
 }
 @media (min-width: 768px) {
   .hero-showcase { grid-template-columns: 1fr 1fr; gap: var(--s-5); padding: 0 var(--s-5); }
 }
-.hero-copy { max-width: 760px; margin: var(--s-5) auto 0; text-align: center; }
+/* On laptops, size the devices to the screen height so the pitch and button stay in view */
+@media (min-width: 1024px) {
+  .hero-showcase { max-width: min(1640px, calc((100vh - 420px) * 3.3 + 96px)); }
+}
+.hero-copy { max-width: 720px; margin: var(--s-5) auto 0; text-align: center; }
+.hero-copy .hero-sub { margin-top: var(--s-4); }
 .hero-copy .hero-sub { margin-left: auto; margin-right: auto; }
 .hero-copy .hero-actions { justify-content: center; margin-top: var(--s-5); }
 @media (min-width: 1024px) {

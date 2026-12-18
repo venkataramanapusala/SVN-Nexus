@@ -11,6 +11,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const crypto = require('crypto');
 
 const PORT = process.env.PORT || 8080;
 const ROOT = __dirname;
@@ -34,11 +35,38 @@ const MIME_TYPES = {
   '.webmanifest': 'application/manifest+json',
 };
 
-// Long-lived caching for static assets; HTML always revalidates so updates show immediately.
-function cacheHeader(ext) {
-  if (ext === '.html') return 'no-cache';
+/*
+ * Caching
+ * - Every deploy gets a BUILD_ID (hash of the site's CSS, JS and images). index.html
+ *   references assets as "file?v=__V__"; the server swaps in the BUILD_ID, and the
+ *   import map in index.html does the same for the JS modules the hero imports.
+ *   Versioned URLs (?v=...) are cached for a year: a new deploy means new URLs, so a
+ *   browser can never mix an old stylesheet or script with new HTML.
+ * - Unversioned HTML/CSS/JS always revalidate (ETag → 304), other files for a day.
+ */
+const sha1 = (buf) => crypto.createHash('sha1').update(buf).digest('hex');
+
+function computeBuildId() {
+  const files = ['style.css', 'script.js'];
+  for (const dir of ['assets']) {
+    for (const f of fs.readdirSync(path.join(ROOT, dir))) {
+      if (/\.(js|css|webp|png|jpg|svg)$/.test(f)) files.push(path.join(dir, f));
+    }
+  }
+  const h = crypto.createHash('sha1');
+  for (const f of files.sort()) {
+    try { h.update(f); h.update(fs.readFileSync(path.join(ROOT, f))); } catch (e) { /* skip */ }
+  }
+  return h.digest('hex').slice(0, 10);
+}
+const BUILD_ID = computeBuildId();
+
+const REVALIDATE = new Set(['.html', '.css', '.js', '.json', '.webmanifest']);
+function cacheHeader(ext, versioned) {
+  if (versioned && ext !== '.html') return 'public, max-age=31536000, immutable';
+  if (REVALIDATE.has(ext)) return 'no-cache';
   if (ext === '.xml' || ext === '.txt') return 'public, max-age=3600';
-  return 'public, max-age=604800';
+  return 'public, max-age=86400';
 }
 
 // Text assets are compressed (Brotli or gzip) and cached in memory per file version.
@@ -57,7 +85,9 @@ function compressed(filePath, mtimeMs, content, encoding) {
 }
 
 const server = http.createServer((req, res) => {
-  const requestedPath = decodeURIComponent(req.url.split('?')[0]);
+  const [rawPath, query = ''] = req.url.split('?');
+  const requestedPath = decodeURIComponent(rawPath);
+  const versioned = /(^|&)v=/.test(query);
   let filePath = path.join(ROOT, requestedPath === '/' ? 'index.html' : requestedPath);
 
   // Prevent path traversal outside the project root.
@@ -84,19 +114,27 @@ const server = http.createServer((req, res) => {
         res.end('Internal Server Error');
         return;
       }
+      if (ext === '.html') content = Buffer.from(content.toString('utf8').replace(/__V__/g, BUILD_ID));
+      const etag = `"${sha1(content).slice(0, 16)}"`;
       const headers = {
         'Content-Type': contentType,
-        'Cache-Control': cacheHeader(ext),
+        'Cache-Control': cacheHeader(ext, versioned),
+        'ETag': etag,
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Vary': 'Accept-Encoding',
       };
+      if (req.headers['if-none-match'] === etag) {
+        res.writeHead(304, headers);
+        res.end();
+        return;
+      }
       let body = content;
       const accept = String(req.headers['accept-encoding'] || '');
       if (COMPRESSIBLE.has(ext) && content.length > 1024) {
         const encoding = /\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : null;
         if (encoding) {
-          body = compressed(filePath, mtimeMs, content, encoding);
+          body = compressed(filePath, `${mtimeMs}|${etag}`, content, encoding);
           headers['Content-Encoding'] = encoding;
         }
       }
@@ -108,5 +146,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`SVN Nexus website is running on port ${PORT}`);
+  console.log(`SVN Nexus website is running on port ${PORT} (build ${BUILD_ID})`);
 });

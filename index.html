@@ -37,7 +37,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=__V__" />
+  <!-- Versioned URLs for the hero's JS modules (the server fills in __V__ on each deploy) -->
+  <script type="importmap">
+  { "imports": {
+    "/assets/hero-showcase.js": "/assets/hero-showcase.js?v=__V__",
+    "/assets/hero-screens.js": "/assets/hero-screens.js?v=__V__",
+    "/assets/hero-store.js": "/assets/hero-store.js?v=__V__",
+    "/assets/hero-cafe.js": "/assets/hero-cafe.js?v=__V__",
+    "/assets/hero-hospital.js": "/assets/hero-hospital.js?v=__V__",
+    "/assets/hero-shop.js": "/assets/hero-shop.js?v=__V__",
+    "/assets/hero-kit.js": "/assets/hero-kit.js?v=__V__"
+  } }
+  </script>
+
 
   <!-- ============ Structured data (JSON-LD) ============ -->
   <script type="application/ld+json">
@@ -207,8 +220,8 @@
       <div class="hero-showcase">
         <figure class="hero-visual" data-site-offset="0">
           <img class="hero-device"
-               src="assets/hero-3d-devices.webp"
-               srcset="assets/hero-3d-devices-720.webp 720w, assets/hero-3d-devices.webp 1370w"
+               src="assets/hero-3d-devices.webp?v=__V__"
+               srcset="assets/hero-3d-devices-720.webp?v=__V__ 720w, assets/hero-3d-devices.webp?v=__V__ 1370w"
                sizes="(min-width: 768px) 50vw, 100vw"
                width="1370" height="830"
                fetchpriority="high" decoding="async"
@@ -216,8 +229,8 @@
         </figure>
         <figure class="hero-visual" data-site-offset="2">
           <img class="hero-device"
-               src="assets/hero-3d-devices-b.webp"
-               srcset="assets/hero-3d-devices-b-720.webp 720w, assets/hero-3d-devices-b.webp 1370w"
+               src="assets/hero-3d-devices-b.webp?v=__V__"
+               srcset="assets/hero-3d-devices-b-720.webp?v=__V__ 720w, assets/hero-3d-devices-b.webp?v=__V__ 1370w"
                sizes="(min-width: 768px) 50vw, 100vw"
                width="1370" height="830"
                decoding="async"
@@ -227,7 +240,7 @@
       <div class="container">
         <div class="hero-copy">
           <h1 id="hero-title">Like what you see? <span class="hl">Let&rsquo;s build yours.</span></h1>
-          <p class="hero-sub">Share a few details about your business and our team will be in touch promptly. We help you establish a professional online presence that customers can find and trust.</p>
+          <p class="hero-sub">Share a few details about your business and our team will be in touch promptly to build a professional online presence your customers can find and trust.</p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary btn-lg" data-cta="hero">
               Start your project
@@ -668,8 +681,8 @@
     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=__V__" defer></script>
   <!-- Interactive 3D hero: loads Three.js after the page is idle (tablet/desktop only, respects reduced motion). -->
-  <script type="module" src="assets/hero3d.js"></script>
+  <script type="module" src="assets/hero3d.js?v=__V__"></script>
 </body>
 </html>
