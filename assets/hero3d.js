@@ -56,7 +56,7 @@ if (container && fallbackImg && !reducedMotion) {
 }
 
 async function mount() {
-  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }, { createShowcaseScreen, bindSiteCard }] = await Promise.all([
+  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }, { createShowcaseScreen, bindSiteCard, PHONE_OFFSET }] = await Promise.all([
     import(`${VENDOR}three.module.min.js`),
     import(`${VENDOR}RoundedBoxGeometry.js`),
     import(`${VENDOR}RoomEnvironment.js`),
@@ -83,11 +83,11 @@ async function mount() {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.7;
 
-  // The static image is a 1234×989 crop of a 1600×1200 render; setViewOffset
+  // The static image is a 1370×830 crop of a 1600×1200 render; setViewOffset
   // reproduces that framing so the cross-fade is seamless.
   // The canvas extends MARGIN render-pixels past the image on every side so
   // the devices never clip while they move.
-  const FULL_W = 1600, FULL_H = 1200, CROP = { x: 132, y: 178, w: 1234, h: 989 }, MARGIN = 160;
+  const FULL_W = 1600, FULL_H = 1200, CROP = { x: 140, y: 180, w: 1370, h: 830 }, MARGIN = 160;
   const camera = new THREE.PerspectiveCamera(26, FULL_W / FULL_H, 0.1, 100);
   camera.position.set(5.2, 2.7, 7.8);
   camera.lookAt(0.45, 0.95, 0.1);
@@ -95,7 +95,7 @@ async function mount() {
 
   /* ---------- Screen textures: live 2D canvases (rotating sample sites) ---------- */
   const laptopScreen = createShowcaseScreen('laptop', 1280);
-  const phoneScreen = createShowcaseScreen('phone', 400);
+  const phoneScreen = createShowcaseScreen('phone', 400, PHONE_OFFSET);
   bindSiteCard(container, laptopScreen);
   laptopScreen.render(0);
   phoneScreen.render(0);
@@ -118,6 +118,9 @@ async function mount() {
   /* ---------- Laptop ---------- */
   const rig = new THREE.Group();          // everything that floats/tilts
   scene.add(rig);
+  // Base pose: both devices turned toward the visitor (camera sits ~34° to the right).
+  const RIG_YAW = 0.42;
+  rig.rotation.y = RIG_YAW;
 
   const LW = 3.4, LD = 2.3;
   const base = new THREE.Mesh(new RoundedBoxGeometry(LW, 0.1, LD, 6, 0.05), alu);
@@ -171,12 +174,12 @@ async function mount() {
     new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, roughness: 0.05, metalness: 0 }));
   glare.position.set(0, lidH / 2 + 0.03, 0.006);
   hinge.add(glare);
-  hinge.rotation.x = -0.27;
+  hinge.rotation.x = -0.2;
 
   /* ---------- Phone ---------- */
   const phone = new THREE.Group();
   rig.add(phone);
-  const pw = 0.86, ph = pw * 2.164;
+  const pw = 0.96, ph = pw * 2.164;
   const phoneBody = new THREE.Mesh(new RoundedBoxGeometry(pw, ph, 0.09, 8, 0.1),
     new THREE.MeshPhysicalMaterial({ color: 0x1b1e25, metalness: 0.9, roughness: 0.25, clearcoat: 1 }));
   phoneBody.castShadow = true;
@@ -199,8 +202,8 @@ async function mount() {
   island.position.set(0, ph / 2 - 0.075, 0.05);
   phone.add(island);
 
-  const PHONE_POS = new THREE.Vector3(2.45, (ph / 2) * Math.cos(0.16) + 0.01, 1.35);
-  const PHONE_ROT = new THREE.Euler(-0.16, -0.5, 0);
+  const PHONE_POS = new THREE.Vector3(2.12, (ph / 2) * Math.cos(0.12) + 0.01, 1.2);
+  const PHONE_ROT = new THREE.Euler(-0.12, 0.1, 0);
   phone.position.copy(PHONE_POS);
   phone.rotation.copy(PHONE_ROT);
 
@@ -265,7 +268,7 @@ async function mount() {
     const amp = Math.min(1, t / 1.5);
     const ease = amp * amp * (3 - 2 * amp);
 
-    rig.rotation.y = ease * (Math.sin(t * 0.35) * 0.12 + current.x * 0.22);
+    rig.rotation.y = RIG_YAW + ease * (Math.sin(t * 0.35) * 0.08 + current.x * 0.16);
     rig.rotation.x = ease * (current.y * 0.05);
     rig.position.y = ease * (Math.sin(t * 0.9) * 0.05);
 

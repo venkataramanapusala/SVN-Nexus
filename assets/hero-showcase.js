@@ -2,10 +2,12 @@
    SVN Nexus — hero showcase: rotates the device screens through four
    animated sample sites (clothing store, café, hospital, e-commerce).
 
-   createShowcaseScreen(layout, pixelWidth) has the same interface as each
-   site (→ { canvas, render(t) }), so hero3d.js and hero-screens.js use it as
-   a drop-in screen. Each site plays three of its items, then the next site
-   swipes in from the right like a scrolling carousel.
+   createShowcaseScreen(layout, pixelWidth, offset) has the same interface as
+   each site (→ { canvas, render(t) }), so hero3d.js and hero-screens.js use
+   it as a drop-in screen. Each site plays three of its items, then the next
+   site swipes in from the right like a scrolling carousel. The phone runs
+   two sites ahead of the laptop (offset 2), so the two devices always show
+   two different businesses side by side, and both swipe together.
    ========================================================================== */
 
 import { createStoreScreen, SHOW as STORE_SHOW } from './hero-store.js';
@@ -21,24 +23,27 @@ export const SITES = [
 ];
 
 const SWIPE = 0.9; // seconds for one site to slide over the next
-const LOOP = SITES.reduce((a, s) => a + s.show + SWIPE, 0);
+// Every site gets the same slot so laptop and phone swipe at the same moment;
+// a site whose items finish early holds its last frame.
+const SLOT = Math.max(...SITES.map((s) => s.show));
+const LOOP = SITES.length * (SLOT + SWIPE);
+/** Phone shows the site this many places ahead of the laptop. */
+export const PHONE_OFFSET = 2;
 
 const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
 /** Which site is on screen at time t, its local time, and any swipe progress. */
-export function showcaseAt(t) {
-  let u = ((t % LOOP) + LOOP) % LOOP;
-  for (let i = 0; i < SITES.length; i++) {
-    const s = SITES[i];
-    if (u < s.show) return { i, local: u, swipe: 0 };
-    u -= s.show;
-    if (u < SWIPE) return { i, local: s.show - 1e-3, swipe: easeInOut(u / SWIPE) };
-    u -= SWIPE;
-  }
-  return { i: 0, local: 0, swipe: 0 };
+export function showcaseAt(t, offset = 0) {
+  const u = ((t % LOOP) + LOOP) % LOOP;
+  const slot = Math.floor(u / (SLOT + SWIPE));
+  const v = u - slot * (SLOT + SWIPE);
+  const i = (slot + offset) % SITES.length;
+  const show = SITES[i].show;
+  if (v < SLOT) return { i, local: Math.min(v, show - 1e-3), swipe: 0 };
+  return { i, local: show - 1e-3, swipe: easeInOut((v - SLOT) / SWIPE) };
 }
 
-export function createShowcaseScreen(layout, pixelWidth) {
+export function createShowcaseScreen(layout, pixelWidth, offset = 0) {
   const W = layout === 'phone' ? 400 : 1280;
   const H = layout === 'phone' ? 900 : 800;
   const px = pixelWidth || W;
@@ -54,7 +59,7 @@ export function createShowcaseScreen(layout, pixelWidth) {
   const api = { canvas, render, width: W, height: H, onSiteChange: null };
 
   function render(t) {
-    const { i, local, swipe } = showcaseAt(t);
+    const { i, local, swipe } = showcaseAt(t, offset);
     const out = screen(i);
     out.render(local);
     if (swipe <= 0) {
@@ -94,19 +99,25 @@ export function createShowcaseScreen(layout, pixelWidth) {
   return api;
 }
 
-/** Wires the "Live sample" float card in the hero to a showcase screen. */
-export function bindSiteCard(container, screenApi) {
+/** Wires the "Live sample sites" float card in the hero to the laptop screen. */
+export function bindSiteCard(container, laptopApi) {
   const card = container.querySelector('.float-sites');
   if (!card) return;
-  const value = card.querySelector('[data-hero-site]');
+  const lap = card.querySelector('[data-hero-site="laptop"]');
+  const ph = card.querySelector('[data-hero-site="phone"]');
   const dots = card.querySelectorAll('.fs-dots i');
   container.classList.add('is-showcase');
-  screenApi.onSiteChange = (i, label) => {
-    value.textContent = label;
-    dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
-    // Restart the fade-in on the new label.
-    value.classList.remove('is-new');
-    void value.offsetWidth;
-    value.classList.add('is-new');
+  laptopApi.onSiteChange = (i, label) => {
+    const j = (i + PHONE_OFFSET) % SITES.length;
+    lap.textContent = label;
+    if (ph) ph.textContent = SITES[j].label;
+    dots.forEach((d, k) => d.classList.toggle('is-on', k === i || k === j));
+    // Restart the fade-in on the new labels.
+    for (const el of [lap, ph]) {
+      if (!el) continue;
+      el.classList.remove('is-new');
+      void el.offsetWidth;
+      el.classList.add('is-new');
+    }
   };
 }
