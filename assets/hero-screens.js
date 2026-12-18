@@ -8,7 +8,7 @@
    reduced motion.
    ========================================================================== */
 
-import { createShowcaseScreen, PHONE_OFFSET } from './hero-showcase.js';
+import { createShowcaseScreen } from './hero-showcase.js';
 
 // Screen corners in the 1370×830 static image (top-left, top-right,
 // bottom-left, bottom-right), projected from the same camera as hero3d.js.
@@ -59,7 +59,7 @@ function matrix3d(w, h, quad) {
   return `matrix3d(${n[0]},${n[3]},0,${n[6]},${n[1]},${n[4]},0,${n[7]},0,0,1,0,${n[2]},${n[5]},0,${n[8]})`;
 }
 
-export function mountScreens(container, img) {
+export function mountScreens(container, img, offset = 0) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const layer = document.createElement('div');
   layer.className = 'hero-screens';
@@ -68,8 +68,8 @@ export function mountScreens(container, img) {
   // CSS size of each canvas before the perspective transform.
   const LAP_CSS = { w: 320, h: 200 };
   const PH_CSS = { w: 100, h: 225 };
-  const lap = createShowcaseScreen('laptop', Math.round(LAP_CSS.w * dpr * 1.25));
-  const ph = createShowcaseScreen('phone', Math.round(PH_CSS.w * dpr * 1.25), PHONE_OFFSET);
+  const lap = createShowcaseScreen('laptop', Math.round(LAP_CSS.w * dpr * 1.25), offset);
+  const ph = createShowcaseScreen('phone', Math.round(PH_CSS.w * dpr * 1.25), offset);
 
   const lapClip = document.createElement('div');
   lapClip.className = 'hero-screen-clip';

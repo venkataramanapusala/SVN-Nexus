@@ -19,8 +19,9 @@
 // Three.js r170 (MIT), self-hosted in assets/vendor/three/ so there is no third-party dependency.
 const VENDOR = new URL('./vendor/three/', import.meta.url).href;
 
-const container = document.querySelector('.hero-visual');
-const fallbackImg = container && container.querySelector('.hero-device');
+// Every .hero-visual is one laptop + phone pair; data-site-offset picks which
+// sample site the pair starts on, so two pairs show different businesses.
+const containers = [...document.querySelectorAll('.hero-visual')];
 
 const wideEnough = window.matchMedia('(min-width: 768px)').matches;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,22 +42,26 @@ function whenIdle(fn) {
   else window.addEventListener('load', run, { once: true });
 }
 
-function mountFlatScreens() {
+const siteOffset = (container) => Number(container.dataset.siteOffset) || 0;
+
+function mountFlatScreens(container, fallbackImg) {
   import('./hero-screens.js')
-    .then(({ mountScreens }) => mountScreens(container, fallbackImg))
+    .then(({ mountScreens }) => mountScreens(container, fallbackImg, siteOffset(container)))
     .catch(() => { /* keep the static image */ });
 }
 
-if (container && fallbackImg && !reducedMotion) {
-  if (wideEnough && !saveData && webglAvailable()) {
-    whenIdle(() => { mount().catch(mountFlatScreens); });
-  } else {
-    whenIdle(mountFlatScreens);
+if (!reducedMotion) {
+  const use3d = wideEnough && !saveData && webglAvailable();
+  for (const container of containers) {
+    const fallbackImg = container.querySelector('.hero-device');
+    if (!fallbackImg) continue;
+    if (use3d) whenIdle(() => { mount(container, fallbackImg).catch(() => mountFlatScreens(container, fallbackImg)); });
+    else whenIdle(() => mountFlatScreens(container, fallbackImg));
   }
 }
 
-async function mount() {
-  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }, { createShowcaseScreen, PHONE_OFFSET }] = await Promise.all([
+async function mount(container, fallbackImg) {
+  const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }, { createShowcaseScreen }] = await Promise.all([
     import(`${VENDOR}three.module.min.js`),
     import(`${VENDOR}RoundedBoxGeometry.js`),
     import(`${VENDOR}RoomEnvironment.js`),
@@ -94,8 +99,10 @@ async function mount() {
   camera.setViewOffset(FULL_W, FULL_H, CROP.x - MARGIN, CROP.y - MARGIN, CROP.w + 2 * MARGIN, CROP.h + 2 * MARGIN);
 
   /* ---------- Screen textures: live 2D canvases (rotating sample sites) ---------- */
-  const laptopScreen = createShowcaseScreen('laptop', 1280);
-  const phoneScreen = createShowcaseScreen('phone', 400, PHONE_OFFSET);
+  // Laptop and phone show the same site: the desktop and mobile versions.
+  const offset = siteOffset(container);
+  const laptopScreen = createShowcaseScreen('laptop', 1280, offset);
+  const phoneScreen = createShowcaseScreen('phone', 400, offset);
   laptopScreen.render(0);
   phoneScreen.render(0);
   const canvasTex = (c) => {

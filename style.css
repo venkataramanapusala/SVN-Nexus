@@ -348,7 +348,7 @@ p { text-wrap: pretty; }
   isolation: isolate;
   overflow: hidden;
   margin-top: calc(var(--header-h) * -1);
-  padding: calc(var(--header-h) + var(--s-8)) 0 var(--s-9);
+  padding: calc(var(--header-h) + var(--s-6)) 0 var(--s-9);
   background: var(--ink);
   color: #C2CAD8;
 }
@@ -373,18 +373,27 @@ p { text-wrap: pretty; }
   filter: blur(10px);
   pointer-events: none;
 }
-.hero-grid {
+/* Two laptop + phone pairs across the top, the pitch centred underneath */
+.hero-showcase {
   display: grid;
-  gap: var(--s-8);
-  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 var(--s-4);
 }
+@media (min-width: 768px) {
+  .hero-showcase { grid-template-columns: 1fr 1fr; gap: var(--s-5); padding: 0 var(--s-5); }
+}
+.hero-copy { max-width: 760px; margin: var(--s-5) auto 0; text-align: center; }
+.hero-copy .hero-sub { margin-left: auto; margin-right: auto; }
+.hero-copy .hero-actions { justify-content: center; margin-top: var(--s-5); }
 @media (min-width: 1024px) {
-  .hero-grid { grid-template-columns: .88fr 1.12fr; gap: var(--s-6); }
-  .hero { padding-bottom: var(--s-10); }
+  .hero { padding-bottom: var(--s-9); }
 }
 .hero h1 {
   color: #fff;
-  font-size: clamp(2.3rem, 1.4rem + 3.2vw, 3.6rem);
+  font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.2rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -1021,7 +1030,7 @@ p { text-wrap: pretty; }
 }
 .hero-visual:hover .hero-device { transform: translateY(-6px); }
 @media (min-width: 1024px) {
-  .hero-device { width: 116%; max-width: none; margin-left: -2%; margin-right: -14%; }
+  .hero-device { width: 100%; }
 }
 
 .industries {
