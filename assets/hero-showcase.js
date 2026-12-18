@@ -5,9 +5,9 @@
    createShowcaseScreen(layout, pixelWidth, offset) has the same interface as
    each site (→ { canvas, render(t) }), so hero3d.js and hero-screens.js use
    it as a drop-in screen. Each site plays three of its items, then the next
-   site swipes in from the right like a scrolling carousel. The phone runs
-   two sites ahead of the laptop (offset 2), so the two devices always show
-   two different businesses side by side, and both swipe together.
+   site swipes in from the right like a scrolling carousel. `offset` starts a
+   screen that many sites ahead: the hero's two laptop + phone pairs use 0
+   and 2, so they show different businesses and swipe together.
    ========================================================================== */
 
 import { createStoreScreen, SHOW as STORE_SHOW } from './hero-store.js';
@@ -27,8 +27,6 @@ const SWIPE = 0.9; // seconds for one site to slide over the next
 // a site whose items finish early holds its last frame.
 const SLOT = Math.max(...SITES.map((s) => s.show));
 const LOOP = SITES.length * (SLOT + SWIPE);
-/** Phone shows the site this many places ahead of the laptop. */
-export const PHONE_OFFSET = 2;
 
 const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
