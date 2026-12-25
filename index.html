@@ -47,7 +47,8 @@
     "/assets/hero-cafe.js": "/assets/hero-cafe.js?v=__V__",
     "/assets/hero-hospital.js": "/assets/hero-hospital.js?v=__V__",
     "/assets/hero-shop.js": "/assets/hero-shop.js?v=__V__",
-    "/assets/hero-kit.js": "/assets/hero-kit.js?v=__V__"
+    "/assets/hero-kit.js": "/assets/hero-kit.js?v=__V__",
+    "/assets/makeover-stage.js": "/assets/makeover-stage.js?v=__V__"
   } }
   </script>
 
@@ -194,6 +195,7 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
+          <li><a href="#makeover">3D preview</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#process">Process</a></li>
@@ -303,6 +305,64 @@
           <span class="chip">Real estate</span>
           <span class="chip">Education</span>
         </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         WEBSITE MAKEOVER PREVIEW (assets/makeover.js + makeover-api.js)
+         ===================================================================== -->
+    <section class="section makeover" id="makeover" aria-labelledby="makeover-title">
+      <div class="container">
+        <header class="makeover-head">
+          <h2 id="makeover-title">See your own website in 3D</h2>
+          <p class="section-lead">Paste your web address. We'll read the page and rebuild its first screen in 3D, using your own logo, photos and colours.</p>
+        </header>
+
+        <form class="makeover-form" id="makeoverForm" novalidate>
+          <label class="sr-only" for="makeoverUrl">Your website address</label>
+          <input id="makeoverUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourwebsite.com" aria-describedby="makeoverStatus" />
+          <button type="submit" class="btn btn-primary btn-lg">
+            <span class="btn-label">Show my 3D preview</span>
+          </button>
+        </form>
+        <p class="makeover-status" id="makeoverStatus" role="status" aria-live="polite"></p>
+
+        <div class="makeover-result" id="makeoverResult" hidden>
+          <div class="mk-window" id="mkWindow">
+            <div class="mk-bar">
+              <span class="mk-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mk-address" id="mkAddress"></span>
+              <span class="mk-tag">Concept</span>
+            </div>
+            <div class="mk-page">
+              <div class="mk-stage" id="mkStage"></div>
+              <div class="mk-nav">
+                <span class="mk-brand" id="mkBrand"></span>
+                <span class="mk-links" id="mkLinks" aria-hidden="true"></span>
+                <span class="mk-bag" id="mkBag" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg><b id="mkBagCount">0</b>
+                </span>
+              </div>
+              <div class="mk-copy">
+                <p class="mk-headline" id="mkHeadline"></p>
+                <p class="mk-desc" id="mkDesc"></p>
+              </div>
+              <div class="mk-item" id="mkItem">
+                <p class="mk-item-title" id="mkItemTitle"></p>
+                <p class="mk-item-price" id="mkItemPrice"></p>
+                <button type="button" class="mk-buy" id="mkBuy"></button>
+              </div>
+              <div class="mk-controls">
+                <button type="button" id="mkPrev" aria-label="Previous item"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button type="button" id="mkNext" aria-label="Next item"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="makeover-next">
+            <p id="mkNote"></p>
+            <a href="#contact" class="btn btn-primary btn-lg" id="mkCta" data-project-type="redesign" data-cta="makeover">Build this for my website <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -684,5 +744,7 @@
   <script src="script.js?v=__V__" defer></script>
   <!-- Interactive 3D hero: loads Three.js after the page is idle (tablet/desktop only, respects reduced motion). -->
   <script type="module" src="assets/hero3d.js?v=__V__"></script>
+  <!-- "See your own website in 3D": Three.js loads only when a visitor asks for a preview. -->
+  <script type="module" src="assets/makeover.js?v=__V__"></script>
 </body>
 </html>

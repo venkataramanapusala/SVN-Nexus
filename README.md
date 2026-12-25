@@ -40,6 +40,7 @@ A single-page, conversion-focused agency site in plain HTML, CSS and vanilla JS 
 | Sticky header | Logo, 4 links (Services, Work, Process, Reviews), "Book a Free Strategy Call" |
 | Hero | Outcome-led headline, primary CTA, 3D device render (`assets/hero-3d-devices.webp`) |
 | Trust bar | Tech stack, delivery commitments, industries served |
+| 3D preview | Visitor enters their web address and sees its first screen rebuilt in 3D (`assets/makeover.js`, `assets/makeover-stage.js`, `makeover-api.js`). Link straight to one with `/?site=example.com#makeover` |
 | Services | 4 benefit-led cards; each CTA pre-selects the project type in the form |
 | Sample work | Concept builds by industry: challenge, approach, goal |
 | Process | 4-step timeline plus guarantees |
@@ -72,6 +73,7 @@ index.html     Markup, SEO head, JSON-LD
 style.css      Design system and all styles
 script.js      Header, mobile menu, scroll reveal, form validation and delivery
 server.js      Static server for Azure App Service
+makeover-api.js  Reads a visitor's web page for the 3D preview (/api/makeover)
 assets/        Favicon, logo, OG image, case study images
 robots.txt, sitemap.xml
 ```

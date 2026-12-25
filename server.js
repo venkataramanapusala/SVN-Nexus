@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
+const { createMakeover } = require('./makeover-api.js');
 
 const PORT = process.env.PORT || 8080;
 const ROOT = __dirname;
@@ -84,9 +85,20 @@ function compressed(filePath, mtimeMs, content, encoding) {
   return compressedCache.get(key);
 }
 
+const makeover = createMakeover(); // website makeover preview: /api/makeover
+
 const server = http.createServer((req, res) => {
+  if (makeover.handle(req, res)) return;
+
   const [rawPath, query = ''] = req.url.split('?');
-  const requestedPath = decodeURIComponent(rawPath);
+  let requestedPath;
+  try {
+    requestedPath = decodeURIComponent(rawPath);
+  } catch (e) { // malformed %-encoding must not crash the server
+    res.writeHead(400);
+    res.end('Bad request');
+    return;
+  }
   const versioned = /(^|&)v=/.test(query);
   let filePath = path.join(ROOT, requestedPath === '/' ? 'index.html' : requestedPath);
 
