@@ -1387,7 +1387,10 @@ p { text-wrap: pretty; }
   .mk-controls { left: 20px; right: 20px; bottom: 20px; justify-content: space-between; pointer-events: none; }
   .mk-controls button { pointer-events: auto; }
   .mk-stage .mk-flat { inset: 0; margin: auto; max-width: 84%; height: 92%; }
-  .mk-in-view .chat-fab { opacity: 0; pointer-events: none; }
   .makeover-next { flex-direction: column; text-align: center; }
   .makeover-next .btn { width: 100%; }
+}
+/* Up to laptop widths the floating chat button would sit on the preview's own buttons */
+@media (max-width: 1279px) {
+  .mk-in-view .chat-fab { opacity: 0; pointer-events: none; }
 }

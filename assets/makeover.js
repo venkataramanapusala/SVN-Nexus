@@ -236,5 +236,5 @@ $('mkCta').addEventListener('click', (e) => {
 const shared = new URLSearchParams(window.location.search).get('site');
 if (shared) { input.value = shared; build(shared); }
 
-// On phones the floating WhatsApp button would cover the preview's own buttons.
+// On narrower screens the floating WhatsApp button would cover the preview's own buttons.
 new IntersectionObserver(([e]) => document.body.classList.toggle('mk-in-view', e.isIntersecting), { threshold: 0.35 }).observe($('mkWindow'));
