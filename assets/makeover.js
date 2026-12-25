@@ -227,6 +227,22 @@ form.addEventListener('submit', (e) => {
   build(v);
 });
 
+// The hero's "View my site in 3D" bar runs the same preview.
+const heroForm = $('heroTry');
+if (heroForm) {
+  heroForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = $('heroUrl').value.trim();
+    if (!v) { $('heroUrl').focus(); return; }
+    input.value = v;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('makeover').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    build(v);
+  });
+  // On phones the floating WhatsApp button would cover the bar.
+  new IntersectionObserver(([e]) => document.body.classList.toggle('hero-try-in-view', e.isIntersecting)).observe(heroForm);
+}
+
 // Carry the address into the enquiry, unless the visitor already wrote something.
 $('mkCta').addEventListener('click', (e) => {
   const message = $('message');
