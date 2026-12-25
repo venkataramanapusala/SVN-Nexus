@@ -314,7 +314,7 @@ export async function createStage(container, items, opts) {
     const wide = window.matchMedia('(min-width: 820px)').matches; // same breakpoint as style.css
     camera.aspect = w / h;
     camera.fov = 30;
-    const dist = wide ? 7 : 6.6 * Math.max(1, 0.82 / camera.aspect);
+    const dist = wide ? 7 * Math.max(1, 1.72 / camera.aspect) : 6.6 * Math.max(1, 0.82 / camera.aspect);
     camera.position.set(0, wide ? 2.7 : 2.9, RADIUS + dist);
     camera.lookAt(0, wide ? 1.0 : 0.95, RADIUS * 0.6);
     if (wide) camera.setViewOffset(w, h, -w * 0.215, 0, w, h); else camera.clearViewOffset();

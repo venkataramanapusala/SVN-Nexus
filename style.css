@@ -1312,8 +1312,8 @@ p { text-wrap: pretty; }
   overflow-wrap: break-word;
   text-wrap: balance;
 }
-.mk-desc { margin-top: var(--s-4); max-width: 32ch; font-size: 1rem; line-height: 1.5; color: var(--mk-soft); }
-.mk-item { left: 36px; bottom: 36px; width: 34%; }
+.mk-desc { margin-top: var(--s-4); max-width: min(29ch, 24vw); font-size: 1rem; line-height: 1.5; color: var(--mk-soft); }
+.mk-item { left: 36px; bottom: 36px; width: 27%; }
 .mk-item.is-changing > p { animation: mk-in .5s var(--ease); }
 @keyframes mk-in { from { opacity: 0; transform: translateY(10px); } }
 .mk-item-title {

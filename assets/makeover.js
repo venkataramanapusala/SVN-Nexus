@@ -68,9 +68,10 @@ function palette(hex) {
   // Greens and cyans turn neon at full strength.
   const sat = Math.round(Math.min(h > 90 && h < 200 ? 0.5 : 0.85, Math.max(0.42, s)) * 100);
   // Yellows and greens look far lighter than blues at the same HSL lightness.
+  // Dark yellow turns to mustard, so yellow brands get near-black buttons.
   const bright = h > 40 && h < 190;
   const c = (l, k = 1) => `hsl(${Math.round(h)} ${Math.round(sat * k)}% ${l}%)`;
-  return { bg1: c(97), bg2: c(86), bg3: c(74, 0.95), solid: c(bright ? 28 : 42), ink: c(13, 0.6), soft: c(30, 0.45), podium: c(bright ? 46 : 60), hue: h };
+  return { bg1: c(97), bg2: c(86), bg3: c(74, 0.95), solid: h > 38 && h < 78 ? c(12, 0.6) : c(bright ? 28 : 42), ink: c(13, 0.6), soft: c(30, 0.45), podium: c(bright ? 46 : 60), hue: h };
 }
 
 /* ---------- Loading ---------- */

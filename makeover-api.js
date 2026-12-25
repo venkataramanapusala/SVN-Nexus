@@ -147,6 +147,12 @@ const firstImage = (v) => {
   return x && typeof x === 'object' ? x.url || x.contentUrl || '' : x || '';
 };
 
+/** Shop titles often carry search keywords after a bar: keep the product's name. */
+const shortTitle = (t) => {
+  const first = t.split(/\s+[|•]\s+/)[0];
+  return first.length >= 8 ? first : t;
+};
+
 function money(amount, currency) {
   const n = Number(amount);
   if (!Number.isFinite(n) || n <= 0) return '';
@@ -441,7 +447,7 @@ function createMakeover({ isAllowedAddress = isPublicAddress, lookup = dns.looku
       icon: signed(page.touchIcon),
       themeColor: page.themeColor,
       colors: page.colors,
-      items: items.map((x) => ({ title: x.title, price: x.price || '', was: x.was || '', image: signed(x.image) })),
+      items: items.map((x) => ({ title: shortTitle(x.title), price: x.price || '', was: x.was || '', image: signed(x.image) })),
       headings: page.headings.slice(0, 6),
     };
     cache.delete(target.href);
