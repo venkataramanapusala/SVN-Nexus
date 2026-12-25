@@ -389,7 +389,7 @@ p { text-wrap: pretty; }
 @media (min-width: 1024px) {
   .hero-showcase { max-width: min(1640px, calc((100vh - 420px) * 3.3 + 96px)); }
 }
-.hero-copy { max-width: 720px; margin: var(--s-5) auto 0; text-align: center; }
+.hero-copy { max-width: 1040px; margin: var(--s-5) auto 0; text-align: center; }
 .hero-copy .hero-sub { margin-top: var(--s-4); }
 .hero-copy .hero-sub { margin-left: auto; margin-right: auto; }
 .hero-copy .hero-actions { justify-content: center; margin-top: var(--s-5); }
@@ -1393,4 +1393,45 @@ p { text-wrap: pretty; }
 /* Up to laptop widths the floating chat button would sit on the preview's own buttons */
 @media (max-width: 1279px) {
   .mk-in-view .chat-fab { opacity: 0; pointer-events: none; }
+}
+
+/* Hero call-out: "View my site in 3D" (opens the makeover preview) */
+.hero-copy .hero-sub { max-width: 60ch; text-wrap: balance; }
+.hero-copy .hero-actions { align-items: center; }
+.hero-try {
+  display: flex;
+  align-items: center;
+  width: min(100%, 520px);
+  padding: 6px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(165, 180, 252, .38), 0 18px 48px -12px rgba(99, 102, 241, .75);
+  transition: box-shadow .25s var(--ease);
+}
+.hero-try:focus-within { box-shadow: 0 0 0 4px #A5B4FC, 0 18px 48px -12px rgba(99, 102, 241, .9); }
+.hero-try .icon { width: 24px; height: 24px; margin-left: 14px; color: var(--accent); }
+.hero-try input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+.hero-try input:focus { outline: none; }
+.hero-try input::placeholder { color: var(--muted); }
+.hero-actions .btn-ghost { min-height: 64px; border-radius: 18px; }
+@media (max-width: 520px) {
+  /* Phones: the bar comes straight after the headline, so it is on the first screen */
+  .hero-copy { display: flex; flex-direction: column; }
+  .hero-copy .hero-actions { display: contents; }
+  .hero-try { order: 1; margin-top: var(--s-5); }
+  .hero-copy .hero-sub { order: 2; margin-top: var(--s-5); }
+  .hero-actions .btn-ghost { order: 3; margin-top: var(--s-5); }
+  .hero-try-in-view .chat-fab { opacity: 0; pointer-events: none; }
+  .hero-try { flex-wrap: wrap; }
+  .hero-try .btn { width: 100%; }
+  .hero-actions .btn-ghost { min-height: 52px; border-radius: 14px; }
 }

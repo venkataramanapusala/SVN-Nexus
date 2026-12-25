@@ -159,6 +159,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7l8.5 4.6L20.5 7M12 11.6v9.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.6l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h9.1a1.5 1.5 0 0 0 1.5-1.1L21.5 8H6"/></g></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></g></symbol>
     <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></g></symbol>
@@ -242,9 +243,16 @@
       <div class="container">
         <div class="hero-copy">
           <h1 id="hero-title">Like what you see? <span class="hl">Let&rsquo;s build yours.</span></h1>
-          <p class="hero-sub">Share a few details about your business and our team will be in touch promptly to build a professional online presence your customers can find and trust.</p>
+          <p class="hero-sub">Already have a website? Enter its address and see your first screen rebuilt in 3D, with your own logo and photos.</p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary btn-lg" data-cta="hero">
+            <!-- Runs the preview in #makeover (assets/makeover.js). -->
+            <form class="hero-try" id="heroTry" action="/#makeover" method="get" aria-label="3D website preview">
+              <svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>
+              <label class="sr-only" for="heroUrl">Your website address</label>
+              <input id="heroUrl" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourwebsite.com" required />
+              <button type="submit" class="btn btn-primary btn-lg" data-cta="hero-3d">View my site in 3D</button>
+            </form>
+            <a href="#contact" class="btn btn-ghost btn-lg" data-cta="hero">
               Start your project
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
