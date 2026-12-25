@@ -1266,6 +1266,7 @@ p { text-wrap: pretty; }
   color: var(--mk-ink);
 }
 .mk-stage { position: absolute; inset: 0; z-index: 0; }
+.mk-desc[hidden] { display: none; }
 .mk-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .mk-stage canvas.is-dragging { cursor: grabbing; }
 .mk-nav, .mk-copy, .mk-item { position: absolute; z-index: 1; pointer-events: none; }
@@ -1312,7 +1313,12 @@ p { text-wrap: pretty; }
   overflow-wrap: break-word;
   text-wrap: balance;
 }
-.mk-desc { margin-top: var(--s-4); max-width: min(29ch, 24vw); font-size: 1rem; line-height: 1.5; color: var(--mk-soft); }
+.mk-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: var(--s-4); max-width: min(29ch, 24vw); font-size: 1rem; line-height: 1.5; color: var(--mk-soft); }
 .mk-item { left: 36px; bottom: 36px; width: 27%; }
 .mk-item.is-changing > p { animation: mk-in .5s var(--ease); }
 @keyframes mk-in { from { opacity: 0; transform: translateY(10px); } }
