@@ -11,6 +11,7 @@
   <meta name="author" content="SVN Nexus Private Limited" />
   <meta name="theme-color" content="#0B1220" />
   <link rel="canonical" href="https://svnnexus.com/" />
+  {{searchConsole}}
 
   <!-- ============ Open Graph / Social ============ -->
   <meta property="og:type" content="website" />
@@ -37,18 +38,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
 
-  <link rel="stylesheet" href="style.css?v=__V__" />
-  <!-- Versioned URLs for the hero's JS modules (the server fills in __V__ on each deploy) -->
+  <link rel="stylesheet" href="style.css?v={{V}}" />
+  <!-- Versioned URLs for the hero's JS modules (render.js fills in the version on each deploy) -->
   <script type="importmap">
   { "imports": {
-    "/assets/hero-showcase.js": "/assets/hero-showcase.js?v=__V__",
-    "/assets/hero-screens.js": "/assets/hero-screens.js?v=__V__",
-    "/assets/hero-store.js": "/assets/hero-store.js?v=__V__",
-    "/assets/hero-cafe.js": "/assets/hero-cafe.js?v=__V__",
-    "/assets/hero-hospital.js": "/assets/hero-hospital.js?v=__V__",
-    "/assets/hero-shop.js": "/assets/hero-shop.js?v=__V__",
-    "/assets/hero-kit.js": "/assets/hero-kit.js?v=__V__",
-    "/assets/makeover-stage.js": "/assets/makeover-stage.js?v=__V__"
+    "/assets/hero-showcase.js": "/assets/hero-showcase.js?v={{V}}",
+    "/assets/hero-screens.js": "/assets/hero-screens.js?v={{V}}",
+    "/assets/hero-store.js": "/assets/hero-store.js?v={{V}}",
+    "/assets/hero-cafe.js": "/assets/hero-cafe.js?v={{V}}",
+    "/assets/hero-hospital.js": "/assets/hero-hospital.js?v={{V}}",
+    "/assets/hero-shop.js": "/assets/hero-shop.js?v={{V}}",
+    "/assets/hero-kit.js": "/assets/hero-kit.js?v={{V}}",
+    "/assets/makeover-stage.js": "/assets/makeover-stage.js?v={{V}}"
   } }
   </script>
 
@@ -94,12 +95,8 @@
         "telephone": "+91-6300966077",
         "priceRange": "₹₹",
         "currenciesAccepted": "INR, USD",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Hyderabad",
-          "addressRegion": "Telangana",
-          "addressCountry": "IN"
-        },
+        {{schemaSameAs}}
+        "address": {{schemaAddress}},
         "areaServed": [
           { "@type": "City", "name": "Hyderabad" },
           { "@type": "Country", "name": "India" },
@@ -148,70 +145,20 @@
   }
   </script>
 
+  {{analytics}}
   <!-- Marks the page as JS-enabled before first paint, so reveal animations never hide content for no-JS visitors or crawlers. -->
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <!-- ============ Inline SVG icon sprite (no icon-font download) ============ -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7l8.5 4.6L20.5 7M12 11.6v9.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.6l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h9.1a1.5 1.5 0 0 0 1.5-1.1L21.5 8H6"/></g></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></g></symbol>
-    <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></g></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></g></symbol>
-    <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></g></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></g></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></g></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
-    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 23.9 12c0-3.2-1.2-6.1-3.5-8.4z"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/></g></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></symbol>
-  </svg>
+  {{> sprite}}
 
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- =====================================================================
        1. STICKY NAVIGATION
        ===================================================================== -->
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a href="#top" class="brand" aria-label="SVN Nexus home">
-        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#4F46E5"/>
-          <path d="M9 21.5 16 9l7 12.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="16" cy="21.5" r="2.3" fill="#A5F3FC"/>
-        </svg>
-        <span class="brand-name">SVN Nexus</span>
-      </a>
-
-      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
-        <ul>
-          <li><a href="#makeover">3D preview</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-        <a href="#contact" class="btn btn-primary nav-cta-mobile" data-cta="nav-mobile">Book a Free Strategy Call</a>
-      </nav>
-
-      <a href="#contact" class="btn btn-primary nav-cta" data-cta="nav">Book a Free Strategy Call</a>
-
-      <button class="menu-toggle" id="menuToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
-    </div>
-  </header>
+  {{> header}}
 
   <main id="main">
 
@@ -223,8 +170,8 @@
       <div class="hero-showcase">
         <figure class="hero-visual" data-site-offset="0">
           <img class="hero-device"
-               src="assets/hero-3d-devices.webp?v=__V__"
-               srcset="assets/hero-3d-devices-720.webp?v=__V__ 720w, assets/hero-3d-devices.webp?v=__V__ 1370w"
+               src="assets/hero-3d-devices.webp?v={{V}}"
+               srcset="assets/hero-3d-devices-720.webp?v={{V}} 720w, assets/hero-3d-devices.webp?v={{V}} 1370w"
                sizes="(min-width: 768px) 50vw, 100vw"
                width="1370" height="830"
                fetchpriority="high" decoding="async"
@@ -232,8 +179,8 @@
         </figure>
         <figure class="hero-visual" data-site-offset="2">
           <img class="hero-device"
-               src="assets/hero-3d-devices-b.webp?v=__V__"
-               srcset="assets/hero-3d-devices-b-720.webp?v=__V__ 720w, assets/hero-3d-devices-b.webp?v=__V__ 1370w"
+               src="assets/hero-3d-devices-b.webp?v={{V}}"
+               srcset="assets/hero-3d-devices-b-720.webp?v={{V}} 720w, assets/hero-3d-devices-b.webp?v={{V}} 1370w"
                sizes="(min-width: 768px) 50vw, 100vw"
                width="1370" height="830"
                decoding="async"
@@ -252,14 +199,16 @@
               <input id="heroUrl" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourwebsite.com" required />
               <button type="submit" class="btn btn-primary btn-lg" data-cta="hero-3d">View my site in 3D</button>
             </form>
-            <a href="#contact" class="btn btn-ghost btn-lg" data-cta="hero">
-              Start your project
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <a href="{{trial:hero}}" class="btn btn-ghost btn-lg" target="_blank" rel="noopener" data-trial data-cta="hero-trial">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              {{#if trialLive}}Send {{limit}} free WhatsApp messages{{else}}Get a free WhatsApp demo{{/if}}
             </a>
           </div>
         </div>
       </div>
     </section>
+
+    {{> trial}}
 
     <!-- =====================================================================
          3. TRUST & SOCIAL PROOF BAR
@@ -373,6 +322,8 @@
         </div>
       </div>
     </section>
+
+    {{> audit}}
 
     <!-- =====================================================================
          4. SERVICES (BENEFIT-DRIVEN)
@@ -507,6 +458,16 @@
       </div>
     </section>
 
+    {{#if stories}}
+    <!-- Real client quotes and results, from clientStories in site-config.json -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-head"><h2 id="reviews-title">What our clients say</h2></header>
+        <div class="stories-grid">{{stories}}</div>
+      </div>
+    </section>
+    {{/if}}
+
     <!-- =====================================================================
          6. WHY CHOOSE US / PROCESS
          ===================================================================== -->
@@ -562,6 +523,8 @@
       </div>
     </section>
 
+    {{> pricing}}
+
     <!-- =====================================================================
          7. FAQ
          ===================================================================== -->
@@ -576,7 +539,7 @@
         <div class="faq-list">
           <details class="faq-item reveal" open>
             <summary><h3>How much does a website cost?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>It depends on what you need. After a free 30-minute call you get a fixed-price proposal within 48 hours, and that price doesn't change unless you change the scope.</p>
+            <p>It depends on what you need. After a free 30-minute call you get a fixed-price proposal within 48 hours, and that price doesn't change unless you change the scope. <a class="text-link" href="/guides/website-cost-hyderabad">See typical price ranges</a></p>
           </details>
           <details class="faq-item reveal">
             <summary><h3>How long does it take?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
@@ -605,154 +568,28 @@
     <!-- =====================================================================
          8. FINAL CTA & CONTACT FORM
          ===================================================================== -->
-    <section class="cta-section" id="contact" aria-labelledby="contact-title">
-      <div class="container cta-grid">
-        <div class="cta-copy">
-          <p class="eyebrow eyebrow-dark">Free 30-minute strategy call</p>
-          <h2 id="contact-title">Let's build a website that pays for itself</h2>
-          <p class="cta-lead">Tell us a little about your project. You'll get a reply within one business day with honest advice, a rough budget range and a clear next step, even if we're not the right fit.</p>
-
-          <ol class="next-steps">
-            <li><span>1</span>We review your current site and goals</li>
-            <li><span>2</span>We hop on a 30-minute call to map out a plan</li>
-            <li><span>3</span>You get a fixed-price proposal within 48 hours</li>
-          </ol>
-
-          <div class="quick-contact">
-            <a class="btn btn-whatsapp" href="https://wa.me/916300966077?text=Hi%20SVN%20Nexus%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" data-cta="whatsapp">
-              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              Chat on WhatsApp
-            </a>
-            <a class="contact-line" href="mailto:svnnexussolutions@gmail.com">
-              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>svnnexussolutions@gmail.com
-            </a>
-            <a class="contact-line" href="tel:+916300966077">
-              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+91 63009 66077
-            </a>
-          </div>
-        </div>
-
-        <div class="form-card">
-          <!-- Form delivery: set data-endpoint to a Formspree or Web3Forms URL to receive enquiries directly.
-               While it is empty, the form opens the visitor's email app with the enquiry pre-filled. -->
-          <form class="contact-form" id="contactForm" action="mailto:svnnexussolutions@gmail.com" method="post" data-endpoint="" novalidate>
-            <h3 class="form-title">Tell us about your project</h3>
-
-            <div class="field">
-              <label for="name">Your name</label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="Priya Sharma" required />
-              <p class="field-error" id="name-error" aria-live="polite"></p>
-            </div>
-
-            <div class="field">
-              <label for="email">Work email</label>
-              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="priya@company.com" required />
-              <p class="field-error" id="email-error" aria-live="polite"></p>
-            </div>
-
-            <div class="field">
-              <label for="projectType">Project type</label>
-              <select id="projectType" name="projectType" required>
-                <option value="" disabled selected>Select one</option>
-                <option value="custom-website">New custom website</option>
-                <option value="ecommerce">E-commerce store</option>
-                <option value="redesign">Website redesign</option>
-                <option value="seo-speed">SEO &amp; speed optimization</option>
-                <option value="other">Something else (app, software, marketing)</option>
-              </select>
-              <p class="field-error" id="projectType-error" aria-live="polite"></p>
-            </div>
-
-            <div class="field">
-              <label for="message">What do you want your website to achieve?</label>
-              <textarea id="message" name="message" rows="4" placeholder="e.g. We need more enquiries from Google and a site that looks as professional as our service." required></textarea>
-              <p class="field-error" id="message-error" aria-live="polite"></p>
-            </div>
-
-            <!-- Honeypot field to filter spam bots; hidden from people and screen readers. -->
-            <div class="hp" aria-hidden="true">
-              <label for="company_website">Leave this empty</label>
-              <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-lg btn-block">
-              <span class="btn-label">Get my free strategy call</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </button>
-            <p class="form-note">No spam, no pushy sales. We reply within one business day.</p>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <div class="container">
+        <header class="section-head"><h2 id="guides-title">Read before you spend on a website</h2></header>
+        <div class="guide-grid">{{guideCards}}</div>
       </div>
     </section>
+
+    {{> contact}}
 
   </main>
 
   <!-- =====================================================================
        FOOTER
        ===================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#top" class="brand" aria-label="SVN Nexus home">
-          <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#4F46E5"/>
-            <path d="M9 21.5 16 9l7 12.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="16" cy="21.5" r="2.3" fill="#A5F3FC"/>
-          </svg>
-          <span class="brand-name">SVN Nexus</span>
-        </a>
-        <p>Fast, SEO-ready websites and online stores that help growing businesses win more customers.</p>
-      </div>
+  {{> footer}}
 
-      <nav class="footer-col" aria-label="Services">
-        <h2 class="footer-h">Services</h2>
-        <ul>
-          <li><a href="#services">Custom Web Development</a></li>
-          <li><a href="#services">E-Commerce Stores</a></li>
-          <li><a href="#services">Website Redesigns</a></li>
-          <li><a href="#services">SEO &amp; Speed Optimization</a></li>
-        </ul>
-      </nav>
+  {{> floating}}
 
-      <nav class="footer-col" aria-label="Company">
-        <h2 class="footer-h">Company</h2>
-        <ul>
-          <li><a href="#work">Case studies</a></li>
-          <li><a href="#process">Our process</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="footer-col">
-        <h2 class="footer-h">Get in touch</h2>
-        <address>
-          <ul class="footer-contact">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:svnnexussolutions@gmail.com">svnnexussolutions@gmail.com</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+916300966077">+91 63009 66077</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Hyderabad, Telangana, India</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat, 9 AM – 7 PM IST</span></li>
-          </ul>
-        </address>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <p>© <span id="year">2026</span> SVN Nexus Private Limited. All rights reserved.</p>
-      <p>Fast, SEO-ready websites built in Hyderabad.</p>
-    </div>
-  </footer>
-
-  <!-- Floating quick-chat button (mobile + desktop) -->
-  <a class="chat-fab" href="https://wa.me/916300966077?text=Hi%20SVN%20Nexus%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" aria-label="Chat with SVN Nexus on WhatsApp" data-cta="whatsapp-fab">
-    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-  </a>
-
-  <script src="script.js?v=__V__" defer></script>
+  <script src="script.js?v={{V}}" defer></script>
   <!-- Interactive 3D hero: loads Three.js after the page is idle (tablet/desktop only, respects reduced motion). -->
-  <script type="module" src="assets/hero3d.js?v=__V__"></script>
+  <script type="module" src="assets/hero3d.js?v={{V}}"></script>
   <!-- "See your own website in 3D": Three.js loads only when a visitor asks for a preview. -->
-  <script type="module" src="assets/makeover.js?v=__V__"></script>
+  <script type="module" src="assets/makeover.js?v={{V}}"></script>
 </body>
 </html>

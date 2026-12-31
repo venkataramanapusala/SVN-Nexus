@@ -127,6 +127,7 @@ async function build(address) {
 
     await show(site, items, logo || icon, palette(brand), stageModule);
     setStatus('');
+    if (typeof window.gtag === 'function') window.gtag('event', 'makeover_shown');
   } catch (err) {
     clearTimeout(slow);
     if (id !== run) return;
@@ -242,6 +243,10 @@ if (heroForm) {
   // On phones the floating WhatsApp button would cover the bar.
   new IntersectionObserver(([e]) => document.body.classList.toggle('hero-try-in-view', e.isIntersecting)).observe(heroForm);
 }
+
+// Offer the free website check for the same site.
+const auditSite = $('auditSite');
+if (auditSite) form.addEventListener('submit', () => { if (!auditSite.value.trim()) auditSite.value = input.value.trim(); });
 
 // Carry the address into the enquiry, unless the visitor already wrote something.
 $('mkCta').addEventListener('click', (e) => {

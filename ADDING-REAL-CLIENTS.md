@@ -12,7 +12,7 @@ When you have real material, send it over and it can be added. For each item, yo
 - A real result with its source: e.g. "+38% enquiries in 3 months (Google Analytics)" or a PageSpeed before/after screenshot
 - A homepage screenshot, 1200×750 or larger
 
-## Testimonials (a new reviews section)
+## Testimonials (`clientStories` in `site-config.json`)
 - The client's exact words (2–4 sentences)
 - Name, role and company, as they agreed to have it shown
 - Optional: a square headshot
@@ -26,5 +26,4 @@ When you have real material, send it over and it can be added. For each item, yo
 ## Other details
 - Social profile links (LinkedIn, Instagram, etc.): added to the footer and to the structured data (`sameAs`)
 - Office street address and PIN code: added to the footer and the structured data
-- Privacy Policy page, if you want one linked in the footer
-- A Formspree or Web3Forms URL for `data-endpoint` on the contact form, so enquiries land in your inbox in one click
+- A Web3Forms key (`web3formsKey` in `site-config.json`), so enquiries land in your inbox

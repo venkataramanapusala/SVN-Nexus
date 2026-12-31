@@ -111,7 +111,7 @@ export function mountScreens(container, img, offset = 0) {
   let raf = 0, running = false, last = -1;
   function tick(now) {
     const t = (now - t0) / 1000;
-    if (t - last >= 1 / 30) {         // 30 fps is plenty for this
+    if (t - last >= 1 / 20) {         // 20 fps keeps phones responsive
       last = t;
       lap.render(t);
       ph.render(t);
