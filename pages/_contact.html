@@ -1,0 +1,80 @@
+<section class="cta-section" id="contact" aria-labelledby="contact-title">
+      <div class="container cta-grid">
+        <div class="cta-copy">
+          <p class="eyebrow eyebrow-dark">{{t.contactEyebrow}}</p>
+          <h2 id="contact-title">{{t.contactTitle}}</h2>
+          <p class="cta-lead">{{t.contactLead}}</p>
+
+          <ol class="next-steps">
+            <li><span>1</span>{{t.step1}}</li>
+            <li><span>2</span>{{t.step2}}</li>
+            <li><span>3</span>{{t.step3}}</li>
+          </ol>
+
+          <div class="quick-contact">
+            <a class="btn btn-whatsapp" href="{{wa:t.projectAsk}}" target="_blank" rel="noopener" data-cta="whatsapp">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              {{t.chat}}
+            </a>
+            <a class="contact-line" href="mailto:svnnexussolutions@gmail.com">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>svnnexussolutions@gmail.com
+            </a>
+            <a class="contact-line" href="tel:+916300966077">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+91 63009 66077
+            </a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <!-- Delivery: script.js. With web3formsKey set in site-config.json the enquiry is emailed;
+               without it, WhatsApp opens with the enquiry already written. -->
+          <form class="contact-form" id="contactForm" data-lead="enquiry" action="mailto:svnnexussolutions@gmail.com" method="post" data-key="{{formKey}}" data-whatsapp="{{whatsappNumber}}" novalidate>
+            <h3 class="form-title">{{t.formTitle}}</h3>
+
+            <div class="field">
+              <label for="name">{{t.name}}</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+              <p class="field-error" id="name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="contactWay">{{t.contact}}</label>
+              <input id="contactWay" name="contact" type="text" autocomplete="tel" autocapitalize="none" spellcheck="false" placeholder="{{t.contactHint}}" required />
+              <p class="field-error" id="contactWay-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="projectType">{{t.type}}</label>
+              <select id="projectType" name="projectType" required>
+                <option value="" disabled selected>{{t.choose}}</option>
+                <option value="custom-website">{{t.typeSite}}</option>
+                <option value="ecommerce">{{t.typeStore}}</option>
+                <option value="redesign">{{t.typeRedesign}}</option>
+                <option value="seo-speed">{{t.typeSeo}}</option>
+                <option value="whatsapp">{{t.typeWhatsapp}}</option>
+                <option value="other">{{t.typeOther}}</option>
+              </select>
+              <p class="field-error" id="projectType-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="message">{{t.message}}</label>
+              <textarea id="message" name="message" rows="3" placeholder="{{t.messageHint}}"></textarea>
+            </div>
+
+            <!-- Honeypot field to filter spam bots; hidden from people and screen readers. -->
+            <div class="hp" aria-hidden="true">
+              <label for="company_website">Leave this empty</label>
+              <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              <span class="btn-label">{{t.submit}}</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="form-note">{{t.note}} <a href="/privacy">{{t.privacy}}</a></p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>

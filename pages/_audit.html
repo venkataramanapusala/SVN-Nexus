@@ -1,0 +1,33 @@
+<!-- Free website check: a short lead form for people who already have a site -->
+    <section class="section audit" id="audit" aria-labelledby="audit-title">
+      <div class="container audit-grid">
+        <div>
+          <h2 id="audit-title">Get a free check of your website</h2>
+          <p class="section-lead">A person looks at your site and tells you the three things worth fixing first.</p>
+          <ul class="ticks">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>How fast it opens on a phone</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>How it shows up on Google</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>How easily a visitor can contact you</li>
+          </ul>
+        </div>
+        <form class="form-card audit-form" id="auditForm" data-lead="website check" action="mailto:svnnexussolutions@gmail.com" method="post" data-key="{{formKey}}" data-whatsapp="{{whatsappNumber}}" novalidate>
+          <div class="field">
+            <label for="auditSite">Your website address</label>
+            <input id="auditSite" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourwebsite.com" required />
+            <p class="field-error" id="auditSite-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="auditContact">Where should we send it? WhatsApp number or email</label>
+            <input id="auditContact" name="contact" type="text" autocomplete="tel" autocapitalize="none" spellcheck="false" placeholder="98765 43210 or you@company.com" required />
+            <p class="field-error" id="auditContact-error" aria-live="polite"></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="auditTrap">Leave this empty</label>
+            <input id="auditTrap" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block"><span class="btn-label">Send me my free check</span></button>
+          <p class="form-note">We reply within one business day. <a href="/privacy">Privacy policy</a></p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>

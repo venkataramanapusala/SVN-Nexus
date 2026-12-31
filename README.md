@@ -6,34 +6,36 @@ A modern, fully responsive business website for **SVN Nexus Private Limited**, a
 
 ## 🚀 How to Run Locally
 
-### Option 1 — Open Directly (Quickest)
-1. Navigate to the `SVN_Nexus` folder in File Explorer.
-2. Double-click **`index.html`** to open it in your default browser.
-
-### Option 2 — VS Code Live Server (Recommended)
-1. Open the `SVN_Nexus` folder in **Visual Studio Code**.
-2. Install the **Live Server** extension (by Ritwick Dey) from the Extensions panel.
-3. Right-click `index.html` → **"Open with Live Server"**.
-4. The site will open at `http://127.0.0.1:5500` with auto-refresh on save.
-
-### Option 3 — Python Local Server
-Open a terminal in the project folder and run:
 ```bash
-# Python 3
-python -m http.server 8080
+npm start      # then open http://localhost:8080
 ```
-Then visit `http://localhost:8080` in your browser.
+The pages are put together by `render.js`, so opening `index.html` directly shows unfilled `{{...}}` markers.
 
-### Option 4 — Node.js (npx serve)
-```bash
-npx serve .
-```
+## 🔧 Settings: `site-config.json`
+
+Everything in this file is public on the site. A section whose values are empty stays hidden. Changes go live with the next deploy.
+
+| Setting | What it does |
+|---|---|
+| `web3formsKey` | Enquiries and website-check requests are emailed to the address the key belongs to (get one at web3forms.com). While empty, the forms open WhatsApp with the enquiry written out. |
+| `ga4Id` | Google Analytics 4 ID (`G-...`). Turns on visit counts and the events `generate_lead`, `lead_to_whatsapp`, `lead_failed`, `trial_click`, `whatsapp_click`, `call_click`, `email_click`, `cta_click`, `makeover_shown`. |
+| `searchConsoleToken` | The `content` value of Google Search Console's HTML tag. |
+| `packages[].startingFrom` | Price in rupees, e.g. `25000`. While `null`, the card says "Fixed quote in 48 hours". |
+| `clientStories` | `{ client, quote, person, role, result, image, url }`. Shown once a story has a quote or a result. Use the client's real words, with permission. |
+| `address`, `googleBusinessProfileUrl` | Footer and local business data for Google. |
+| `trial.mode` | `auto` asks the NexusAI API every 5 minutes if the free trial is open and switches every trial button by itself. While closed, they open WhatsApp and ask for a demo. `on` and `off` force it. |
+
+If `trial.url` changes, make `assets/trial-qr.svg` again (it holds that address plus `?utm_source=svnnexus.com&utm_medium=qr`).
+
+## 📄 Adding a page
+
+Create `pages/my-page.html`, starting with the same JSON comment as the other pages. It is served at `/my-page`, wrapped in `pages/_layout.html`, and added to the sitemap. Guides go in `pages/guides/` with `"kind": "guide"`. Telugu and Hindi labels are in `pages/_strings.json`.
 
 ---
 
 ## ✨ What's in the site
 
-A single-page, conversion-focused agency site in plain HTML, CSS and vanilla JS (no build step).
+The home page plus service pages, guides, and Telugu (`/te`) and Hindi (`/hi`) pages, in plain HTML, CSS and vanilla JS (no build step).
 
 | Section | Purpose |
 |---|---|
@@ -45,9 +47,12 @@ A single-page, conversion-focused agency site in plain HTML, CSS and vanilla JS 
 | Sample work | Concept builds by industry: challenge, approach, goal |
 | Process | 4-step timeline plus guarantees |
 | FAQ | Six common questions, with FAQPage structured data |
-| Contact | Closing CTA, 4-field form with validation, WhatsApp and email |
+| Free trial | NexusAI trial: buttons, QR code, phone bar |
+| Website check | Two-field form for people who already have a site |
+| Pricing | Packages from `site-config.json` |
+| Contact | Closing CTA, form with validation, WhatsApp and email |
 
-**SEO & performance:** semantic HTML5 with one `<h1>`, full meta + Open Graph + Twitter tags, canonical URL, JSON-LD (`Organization`, `ProfessionalService`, `WebSite`, `WebPage`), `robots.txt`, `sitemap.xml`, inline SVG icons (no icon font), lazy-loaded images with fixed dimensions, reduced-motion support, cache headers in `server.js`.
+**SEO & performance:** semantic HTML5 with one `<h1>`, full meta + Open Graph + Twitter tags, canonical URL, JSON-LD (`Organization`, `ProfessionalService`, `WebSite`, `WebPage`), `robots.txt`, generated `/sitemap.xml`, inline SVG icons (no icon font), lazy-loaded images with fixed dimensions, reduced-motion support, cache headers in `server.js`.
 
 **Adding real clients later:** see [`ADDING-REAL-CLIENTS.md`](ADDING-REAL-CLIENTS.md).
 
@@ -69,13 +74,16 @@ Fonts: Plus Jakarta Sans (headings) and Inter (body) from Google Fonts.
 ## 📦 Files
 
 ```
-index.html     Markup, SEO head, JSON-LD
+index.html     Home page
+pages/         All other pages, and the shared parts (_header, _footer, _contact...)
+render.js      Fills the pages in, builds the sitemap, checks if the free trial is open
+site-config.json  Keys, prices, client stories, address
 style.css      Design system and all styles
 script.js      Header, mobile menu, scroll reveal, form validation and delivery
 server.js      Static server for Azure App Service
 makeover-api.js  Reads a visitor's web page for the 3D preview (/api/makeover)
 assets/        Favicon, logo, OG image, case study images
-robots.txt, sitemap.xml
+robots.txt
 ```
 
 ---

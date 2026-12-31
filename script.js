@@ -23,7 +23,7 @@
 
   /* ---------- Header: switch to light style once past the dark hero ---------- */
   const header = $('.site-header');
-  const hero = $('.hero');
+  const hero = $('.hero, .page-hero');
   const cta = $('.cta-section');
 
   const updateHeader = () => {
@@ -80,8 +80,8 @@
     });
   };
 
-  /* ---------- Floating chat button: hide while the contact section is on screen ---------- */
-  const fab = $('.chat-fab');
+  /* ---------- Floating chat button and phone bar: hide where the page already offers the same ---------- */
+  const bar = $('#quickBar');
 
   /* ---------- Throttled scroll handler ---------- */
   let ticking = false;
@@ -125,41 +125,117 @@
     if (heroVisual) heroVisual.classList.add('is-in');
   }
 
-  if (fab && cta && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      fab.classList.toggle('is-hidden', entry.isIntersecting);
-    }, { threshold: 0.2 }).observe(cta);
+  if (bar && 'IntersectionObserver' in window) {
+    const covered = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) covered.add(e.target); else covered.delete(e.target); });
+      bar.classList.toggle('is-hidden', covered.size > 0);
+    }, { threshold: 0.2 });
+    [cta, $('.trial-go'), $('.audit-form'), $('.page-actions')].forEach((el) => { if (el) io.observe(el); });
   }
 
-  /* ---------- Service CTAs pre-select the project type ---------- */
-  const form = $('#contactForm');
+  /* ==========================================================================
+     Lead tracking (does nothing until ga4Id is set in site-config.json)
+     ========================================================================== */
+  const track = (name, params) => { if (typeof window.gtag === 'function') window.gtag('event', name, params); };
+
+  // Where this visit came from, kept for the tab only and sent along with an enquiry.
+  const source = (() => {
+    try {
+      const saved = sessionStorage.getItem('svn.source');
+      if (saved) return JSON.parse(saved);
+      const q = new URLSearchParams(window.location.search);
+      const external = document.referrer && new URL(document.referrer).host !== window.location.host;
+      const s = {
+        landingPage: window.location.pathname,
+        cameFrom: external ? document.referrer : 'direct',
+        campaign: ['utm_source', 'utm_medium', 'utm_campaign'].map((k) => q.get(k)).filter(Boolean).join(' / '),
+      };
+      sessionStorage.setItem('svn.source', JSON.stringify(s));
+      return s;
+    } catch (e) { return {}; }
+  })();
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const place = a.dataset.cta || 'link';
+    if (a.hasAttribute('data-trial')) track('trial_click', { place });
+    else if (a.href.startsWith('https://wa.me/')) track('whatsapp_click', { place });
+    else if (a.protocol === 'tel:') track('call_click', { place });
+    else if (a.protocol === 'mailto:') track('email_click', { place });
+    else if (a.classList.contains('btn')) track('cta_click', { place });
+  });
+
+  /* ---------- Links that pre-select the project type and package ---------- */
   const projectSelect = $('#projectType');
   $$('[data-project-type]').forEach((link) => {
     link.addEventListener('click', () => {
       if (!projectSelect) return;
       projectSelect.value = link.dataset.projectType;
-      clearFieldError(projectSelect);
+      setFieldError(projectSelect, '');
+      const message = $('#message');
+      if (link.dataset.package && message && (!message.value.trim() || message.dataset.auto)) {
+        message.value = `I'd like a quote for the ${link.dataset.package} package.`;
+        message.dataset.auto = '1';
+      }
       // Move focus into the form after the smooth scroll so users can start typing.
       setTimeout(() => { const n = $('#name'); if (n) n.focus({ preventScroll: true }); }, reduceMotion ? 0 : 600);
     });
   });
+  const messageBox = $('#message');
+  if (messageBox) messageBox.addEventListener('input', () => { delete messageBox.dataset.auto; });
 
   /* ==========================================================================
-     Contact form: validation + delivery
+     Lead forms: validation + delivery
+     With a Web3Forms key the enquiry is emailed. Without one, or when sending
+     fails, WhatsApp opens with the enquiry written out, so no lead is lost.
      ========================================================================== */
-  if (!form) return;
+  const TEXT = {
+    en: {
+      name: 'Please tell us your name.',
+      contact: 'Enter a mobile number with 10 digits, or an email address.',
+      website: 'Enter your website address, like yourwebsite.com.',
+      projectType: 'Choose the option closest to your project.',
+      fix: 'Please check the highlighted fields.',
+      sending: 'Sending…',
+      sent: "Thanks, we have it. We'll reply within one business day.",
+      handoff: 'WhatsApp is opening with your details. Press send there to reach us.',
+      failed: "That didn't go through. Send the same details on WhatsApp instead:",
+      open: 'Open WhatsApp',
+    },
+    te: {
+      name: 'దయచేసి మీ పేరు చెప్పండి.',
+      contact: '10 అంకెల మొబైల్ నంబర్ లేదా ఈమెయిల్ ఇవ్వండి.',
+      projectType: 'మీకు దగ్గరగా ఉన్నది ఎంచుకోండి.',
+      fix: 'గుర్తించిన వివరాలను సరిచూడండి.',
+      sending: 'పంపుతోంది…',
+      sent: 'ధన్యవాదాలు, మీ వివరాలు అందాయి. ఒక పని దినంలోపు సమాధానం ఇస్తాము.',
+      handoff: 'మీ వివరాలతో WhatsApp తెరుచుకుంటోంది. అక్కడ Send నొక్కండి.',
+      failed: 'పంపడం కుదరలేదు. అవే వివరాలను WhatsApp లో పంపండి:',
+      open: 'WhatsApp తెరవండి',
+    },
+    hi: {
+      name: 'कृपया अपना नाम बताइए।',
+      contact: '10 अंकों का मोबाइल नंबर या ईमेल लिखिए।',
+      projectType: 'अपनी ज़रूरत के सबसे करीब विकल्प चुनिए।',
+      fix: 'कृपया चिह्नित जानकारी जाँचें।',
+      sending: 'भेजा जा रहा है…',
+      sent: 'धन्यवाद, आपकी जानकारी मिल गई। हम एक कामकाजी दिन के अंदर जवाब देंगे।',
+      handoff: 'आपकी जानकारी के साथ WhatsApp खुल रहा है। वहाँ Send दबाइए।',
+      failed: 'भेजा नहीं जा सका। यही जानकारी WhatsApp पर भेजिए:',
+      open: 'WhatsApp खोलें',
+    },
+  };
+  const text = { ...TEXT.en, ...TEXT[document.documentElement.lang.slice(0, 2)] };
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const statusEl = $('#formStatus');
-  const submitBtn = $('[type="submit"]', form);
-  const submitLabel = submitBtn ? $('.btn-label', submitBtn) : null;
-  const defaultLabel = submitLabel ? submitLabel.textContent : '';
-
+  const isPhone = (v) => /^[+\d\s().-]+$/.test(v) && /^\d{10,15}$/.test(v.replace(/\D/g, ''));
   const rules = {
-    name:        (v) => (v.trim().length >= 2 ? '' : 'Please tell us your name.'),
-    email:       (v) => (EMAIL_RE.test(v.trim()) ? '' : 'Please enter a valid email so we can reply.'),
-    projectType: (v) => (v ? '' : 'Please choose the option closest to your project.'),
-    message:     (v) => (v.trim().length >= 10 ? '' : 'A sentence or two is plenty: what should the site achieve?'),
+    name: (v) => v.length >= 2,
+    contact: (v) => EMAIL_RE.test(v) || isPhone(v),
+    website: (v) => /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i.test(v),
+    projectType: (v) => Boolean(v),
   };
 
   function setFieldError(field, msg) {
@@ -172,107 +248,95 @@
       field.setAttribute('aria-describedby', `${field.id}-error`);
     } else {
       field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
     }
   }
-  function clearFieldError(field) { setFieldError(field, ''); }
-
   function validateField(field) {
-    const rule = rules[field.name];
-    if (!rule) return true;
-    const msg = rule(field.value);
-    setFieldError(field, msg);
-    return !msg;
+    const ok = rules[field.name](field.value.trim());
+    setFieldError(field, ok ? '' : text[field.name]);
+    return ok;
   }
 
-  Object.keys(rules).forEach((name) => {
-    const field = form.elements[name];
-    if (!field) return;
-    field.addEventListener('blur', () => { if (field.value) validateField(field); });
-    field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') validateField(field); });
-    field.addEventListener('change', () => { if (field.getAttribute('aria-invalid') === 'true') validateField(field); });
-  });
+  $$('form[data-lead]').forEach((form) => {
+    const kind = form.dataset.lead;
+    const statusEl = $('.form-status', form);
+    const submitBtn = $('[type="submit"]', form);
+    const submitLabel = $('.btn-label', submitBtn);
+    const defaultLabel = submitLabel.textContent;
+    const fields = Object.keys(rules).map((n) => form.elements[n]).filter((f) => f && f.id);
 
-  function setStatus(type, msg) {
-    if (!statusEl) return;
-    statusEl.className = `form-status${type ? ` is-${type}` : ''}`;
-    statusEl.textContent = msg;
-  }
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => { if (field.value) validateField(field); });
+      for (const type of ['input', 'change']) field.addEventListener(type, () => { if (field.getAttribute('aria-invalid') === 'true') validateField(field); });
+    });
 
-  function setBusy(busy) {
-    if (!submitBtn) return;
-    submitBtn.setAttribute('aria-busy', String(busy));
-    submitBtn.disabled = busy;
-    if (submitLabel) submitLabel.textContent = busy ? 'Sending…' : defaultLabel;
-  }
-
-  function collect() {
-    const data = {
-      name: form.elements.name.value.trim(),
-      email: form.elements.email.value.trim(),
-      projectType: projectSelect ? projectSelect.options[projectSelect.selectedIndex].text : '',
-      message: form.elements.message.value.trim(),
-      page: window.location.href,
+    const setStatus = (type, msg, link) => {
+      statusEl.className = `form-status${type ? ` is-${type}` : ''}`;
+      statusEl.replaceChildren(msg);
+      if (link) statusEl.append(' ', Object.assign(document.createElement('a'), { href: link, target: '_blank', rel: 'noopener', textContent: text.open }));
     };
-    return data;
-  }
+    const setBusy = (busy) => {
+      submitBtn.setAttribute('aria-busy', String(busy));
+      submitBtn.disabled = busy;
+      submitLabel.textContent = busy ? text.sending : defaultLabel;
+    };
 
-  // Fallback when no form endpoint is configured: open the visitor's email app pre-filled.
-  function sendViaMailto(data) {
-    const to = (form.getAttribute('action') || '').replace(/^mailto:/i, '') || 'svnnexussolutions@gmail.com';
-    const subject = `New project enquiry: ${data.projectType} (${data.name})`;
-    const body = [
-      `Name: ${data.name}`,
-      `Email: ${data.email}`,
-      `Project type: ${data.projectType}`,
-      '',
-      data.message,
-    ].join('\n');
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('', '');
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    setStatus('', '');
+      const invalid = fields.filter((f) => !validateField(f));
+      if (invalid.length) {
+        invalid[0].focus();
+        setStatus('error', text.fix);
+        return;
+      }
+      // Honeypot: silently accept and drop bot submissions.
+      if (form.elements.company_website.value) { form.reset(); setStatus('success', text.sent); return; }
 
-    const fields = Object.keys(rules).map((n) => form.elements[n]).filter(Boolean);
-    const invalid = fields.filter((f) => !validateField(f));
-    if (invalid.length) {
-      invalid[0].focus();
-      setStatus('error', 'Please fix the highlighted field' + (invalid.length > 1 ? 's' : '') + ' and try again.');
-      return;
-    }
+      const val = (n) => (form.elements[n] && form.elements[n].id ? form.elements[n].value.trim() : '');
+      const project = projectSelect && form.contains(projectSelect) ? projectSelect.options[projectSelect.selectedIndex].text : '';
+      const details = { Name: val('name'), Contact: val('contact'), Website: val('website'), Project: project, Message: val('message') };
+      for (const k of Object.keys(details)) if (!details[k]) delete details[k];
 
-    // Honeypot: silently accept and drop bot submissions.
-    if (form.elements.company_website && form.elements.company_website.value) {
-      form.reset();
-      setStatus('success', "Thanks! We'll be in touch within one business day.");
-      return;
-    }
+      const intro = kind === 'enquiry' ? 'Hi SVN Nexus, I have an enquiry.' : 'Hi SVN Nexus, please check my website for free.';
+      const waLink = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent([intro, '', ...Object.entries(details).map(([k, v]) => `${k}: ${v}`)].join('\n'))}`;
 
-    const data = collect();
-    const endpoint = (form.dataset.endpoint || '').trim();
+      if (!form.dataset.key) {
+        window.open(waLink, '_blank', 'noopener');
+        setStatus('success', text.handoff, waLink);
+        track('lead_to_whatsapp', { form: kind });
+        return;
+      }
 
-    if (!endpoint) {
-      sendViaMailto(data);
-      setStatus('success', "Your email app should open with your message ready to send. Prefer chat? Use the WhatsApp button.");
-      return;
-    }
-
-    setBusy(true);
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      form.reset();
-      setStatus('success', "Thanks! Your enquiry is in. We'll reply within one business day with next steps.");
-      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { project_type: data.projectType });
-    } catch (err) {
-      setStatus('error', 'Something went wrong sending your message. Please email svnnexussolutions@gmail.com or message us on WhatsApp.');
-    } finally {
-      setBusy(false);
-    }
+      setBusy(true);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: form.dataset.key,
+            subject: `New ${kind}: ${details.Name || details.Website}`,
+            from_name: 'svnnexus.com',
+            ...(EMAIL_RE.test(details.Contact) && { replyto: details.Contact }),
+            ...details,
+            Page: window.location.pathname,
+            'Landing page': source.landingPage || '',
+            'Came from': source.cameFrom || '',
+            Campaign: source.campaign || '',
+          }),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.success) throw new Error(`HTTP ${res.status}`);
+        form.reset();
+        setStatus('success', text.sent);
+        track('generate_lead', { form: kind, project_type: project });
+      } catch (err) {
+        setStatus('error', text.failed, waLink);
+        track('lead_failed', { form: kind });
+      } finally {
+        setBusy(false);
+      }
+    });
   });
 })();

@@ -13,6 +13,8 @@ const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
 const { createMakeover } = require('./makeover-api.js');
+const { createSite, watchTrial } = require('./render.js');
+const config = require('./site-config.json');
 
 const PORT = process.env.PORT || 8080;
 const ROOT = __dirname;
@@ -38,8 +40,8 @@ const MIME_TYPES = {
 
 /*
  * Caching
- * - Every deploy gets a BUILD_ID (hash of the site's CSS, JS and images). index.html
- *   references assets as "file?v=__V__"; the server swaps in the BUILD_ID, and the
+ * - Every deploy gets a BUILD_ID (hash of the site's CSS, JS and images). pages
+ *   reference assets as "file?v={{V}}"; render.js swaps in the BUILD_ID, and the
  *   import map in index.html does the same for the JS modules the hero imports.
  *   Versioned URLs (?v=...) are cached for a year: a new deploy means new URLs, so a
  *   browser can never mix an old stylesheet or script with new HTML.
@@ -70,12 +72,12 @@ function cacheHeader(ext, versioned) {
   return 'public, max-age=86400';
 }
 
-// Text assets are compressed (Brotli or gzip) and cached in memory per file version.
+// Text assets are compressed (Brotli or gzip) and cached in memory per version.
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.svg', '.xml', '.txt', '.webmanifest']);
 const compressedCache = new Map();
 
-function compressed(filePath, mtimeMs, content, encoding) {
-  const key = `${filePath}|${mtimeMs}|${encoding}`;
+function compressed(file, etag, content, encoding) {
+  const key = `${file}|${etag}|${encoding}`;
   if (!compressedCache.has(key)) {
     const out = encoding === 'br'
       ? zlib.brotliCompressSync(content, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } })
@@ -86,74 +88,77 @@ function compressed(filePath, mtimeMs, content, encoding) {
 }
 
 const makeover = createMakeover(); // website makeover preview: /api/makeover
+const site = createSite(ROOT, config, BUILD_ID); // index.html and pages/
+const trial = watchTrial(config.trial);
+
+// The only files on disk that visitors can request.
+const isPublicFile = (p) => p === '/style.css' || p === '/script.js' || p === '/robots.txt' || p.startsWith('/assets/');
+
+function send(req, res, { status = 200, ext, content, cache, key }) {
+  const etag = `"${sha1(content).slice(0, 16)}"`;
+  const headers = {
+    'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+    'Cache-Control': cache,
+    'ETag': etag,
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Vary': 'Accept-Encoding',
+  };
+  if (status === 200 && req.headers['if-none-match'] === etag) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
+  let body = content;
+  const accept = String(req.headers['accept-encoding'] || '');
+  if (COMPRESSIBLE.has(ext) && content.length > 1024) {
+    const encoding = /\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : null;
+    if (encoding) {
+      body = compressed(key, etag, content, encoding);
+      headers['Content-Encoding'] = encoding;
+    }
+  }
+  headers['Content-Length'] = body.length;
+  res.writeHead(status, headers);
+  res.end(req.method === 'HEAD' ? undefined : body);
+}
 
 const server = http.createServer((req, res) => {
   if (makeover.handle(req, res)) return;
 
   const [rawPath, query = ''] = req.url.split('?');
-  let requestedPath;
+  let requested;
   try {
-    requestedPath = decodeURIComponent(rawPath);
+    requested = path.posix.normalize(decodeURIComponent(rawPath));
   } catch (e) { // malformed %-encoding must not crash the server
     res.writeHead(400);
     res.end('Bad request');
     return;
   }
-  const versioned = /(^|&)v=/.test(query);
-  let filePath = path.join(ROOT, requestedPath === '/' ? 'index.html' : requestedPath);
 
-  // Prevent path traversal outside the project root.
-  if (!filePath.startsWith(ROOT)) {
-    res.writeHead(403);
-    res.end('Forbidden');
+  // One address per page: /index.html, /page.html and /page/ go to the clean URL.
+  const clean = requested.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+  const html = site.page(clean, trial);
+  if (html !== null) {
+    if (clean !== requested) {
+      res.writeHead(301, { Location: clean + (query ? `?${query}` : '') });
+      res.end();
+      return;
+    }
+    send(req, res, { ext: '.html', content: Buffer.from(html), cache: cacheHeader('.html'), key: clean });
+    return;
+  }
+  if (requested === '/sitemap.xml') {
+    send(req, res, { ext: '.xml', content: Buffer.from(site.sitemap), cache: cacheHeader('.xml'), key: requested });
     return;
   }
 
-  fs.stat(filePath, (err, stats) => {
-    let mtimeMs = stats && stats.isFile() ? stats.mtimeMs : 0;
-    if (err || !stats.isFile()) {
-      // Fall back to index.html for unknown routes (simple SPA-friendly behavior).
-      filePath = path.join(ROOT, 'index.html');
-      mtimeMs = 0;
-    }
-
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-
-    fs.readFile(filePath, (readErr, content) => {
-      if (readErr) {
-        res.writeHead(500);
-        res.end('Internal Server Error');
-        return;
-      }
-      if (ext === '.html') content = Buffer.from(content.toString('utf8').replace(/__V__/g, BUILD_ID));
-      const etag = `"${sha1(content).slice(0, 16)}"`;
-      const headers = {
-        'Content-Type': contentType,
-        'Cache-Control': cacheHeader(ext, versioned),
-        'ETag': etag,
-        'X-Content-Type-Options': 'nosniff',
-        'Referrer-Policy': 'strict-origin-when-cross-origin',
-        'Vary': 'Accept-Encoding',
-      };
-      if (req.headers['if-none-match'] === etag) {
-        res.writeHead(304, headers);
-        res.end();
-        return;
-      }
-      let body = content;
-      const accept = String(req.headers['accept-encoding'] || '');
-      if (COMPRESSIBLE.has(ext) && content.length > 1024) {
-        const encoding = /\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : null;
-        if (encoding) {
-          body = compressed(filePath, `${mtimeMs}|${etag}`, content, encoding);
-          headers['Content-Encoding'] = encoding;
-        }
-      }
-      headers['Content-Length'] = body.length;
-      res.writeHead(200, headers);
-      res.end(req.method === 'HEAD' ? undefined : body);
-    });
+  const notFound = () => send(req, res, { status: 404, ext: '.html', content: Buffer.from(site.page('/404', trial)), cache: 'no-cache', key: '/404' });
+  if (!isPublicFile(requested)) { notFound(); return; }
+  fs.readFile(path.join(ROOT, requested), (err, content) => {
+    if (err) { notFound(); return; }
+    const ext = path.extname(requested).toLowerCase();
+    send(req, res, { ext, content, cache: cacheHeader(ext, /(^|&)v=/.test(query)), key: requested });
   });
 });
 

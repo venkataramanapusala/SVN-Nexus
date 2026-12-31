@@ -25,7 +25,9 @@ const containers = [...document.querySelectorAll('.hero-visual')];
 
 const wideEnough = window.matchMedia('(min-width: 768px)').matches;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+// On data saver or a slow connection the still image is the hero: nothing more is downloaded.
+const conn = navigator.connection || {};
+const lightOnly = Boolean(conn.saveData) || /^(slow-2g|2g|3g)$/.test(conn.effectiveType || '');
 
 function webglAvailable() {
   try {
@@ -42,6 +44,19 @@ function whenIdle(fn) {
   else window.addEventListener('load', run, { once: true });
 }
 
+/** Phones: the still image is enough until the visitor touches or scrolls, or the page has settled. */
+function whenSettled(fn) {
+  const events = ['pointerdown', 'touchstart', 'scroll', 'keydown'];
+  let timer = 0;
+  const go = () => {
+    clearTimeout(timer);
+    events.forEach((e) => window.removeEventListener(e, go));
+    whenIdle(fn);
+  };
+  events.forEach((e) => window.addEventListener(e, go, { passive: true }));
+  whenIdle(() => { timer = setTimeout(go, 4000); });
+}
+
 const siteOffset = (container) => Number(container.dataset.siteOffset) || 0;
 
 function mountFlatScreens(container, fallbackImg) {
@@ -50,13 +65,13 @@ function mountFlatScreens(container, fallbackImg) {
     .catch(() => { /* keep the static image */ });
 }
 
-if (!reducedMotion) {
-  const use3d = wideEnough && !saveData && webglAvailable();
+if (!reducedMotion && !lightOnly) {
+  const use3d = wideEnough && webglAvailable();
   for (const container of containers) {
     const fallbackImg = container.querySelector('.hero-device');
     if (!fallbackImg) continue;
     if (use3d) whenIdle(() => { mount(container, fallbackImg).catch(() => mountFlatScreens(container, fallbackImg)); });
-    else whenIdle(() => mountFlatScreens(container, fallbackImg));
+    else whenSettled(() => mountFlatScreens(container, fallbackImg));
   }
 }
 

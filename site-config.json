@@ -1,0 +1,46 @@
+{
+  "siteUrl": "https://svnnexus.com",
+  "whatsapp": "916300966077",
+  "email": "svnnexussolutions@gmail.com",
+
+  "trial": {
+    "mode": "auto",
+    "url": "https://nexusai.svnnexus.com/try",
+    "statusUrl": "https://nexusai-api-csfshjeha6hrf8d9.westus3-01.azurewebsites.net/api/Portal/Trial/Config",
+    "limit": 5
+  },
+
+  "web3formsKey": "",
+  "ga4Id": "",
+  "searchConsoleToken": "",
+
+  "address": { "street": "", "postalCode": "" },
+  "googleBusinessProfileUrl": "",
+
+  "packages": [
+    {
+      "name": "Starter",
+      "for": "A first website for a local business",
+      "startingFrom": null,
+      "projectType": "custom-website",
+      "features": ["Up to 5 pages, designed for phones first", "WhatsApp, call and enquiry buttons", "Google Business Profile set up", "30 days of support after launch"]
+    },
+    {
+      "name": "Business",
+      "for": "Clinics, print shops, cafés and service companies that need steady enquiries",
+      "startingFrom": null,
+      "projectType": "custom-website",
+      "popular": true,
+      "features": ["Everything in Starter, with up to 15 pages", "Service and location pages for Google", "Editor so your team can change content", "Lead tracking with Google Analytics"]
+    },
+    {
+      "name": "E-commerce",
+      "for": "Shops that want to sell online",
+      "startingFrom": null,
+      "projectType": "ecommerce",
+      "features": ["Online store on Shopify or WooCommerce", "UPI, card and Razorpay checkout", "Shipping and stock set up", "Training for your team on orders and products"]
+    }
+  ],
+
+  "clientStories": []
+}

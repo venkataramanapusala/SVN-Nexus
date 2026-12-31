@@ -1,0 +1,56 @@
+<!--{
+  "kind": "service",
+  "service": "WhatsApp marketing with NexusAI",
+  "crumb": "WhatsApp marketing",
+  "crumbs": [],
+  "title": "WhatsApp Marketing for Businesses in Hyderabad | NexusAI by SVN Nexus",
+  "h1": "WhatsApp campaigns you can watch being read",
+  "description": "NexusAI sends offers, reminders and order updates on WhatsApp and shows who received and read each message. Try it free on your own phone.",
+  "faq": [
+    [
+      "Is this allowed by WhatsApp?",
+      "Yes. NexusAI uses the official WhatsApp Business Platform. You message people who have agreed to hear from you, using templates approved by Meta."
+    ],
+    [
+      "Can I message a list of numbers I bought?",
+      "No. WhatsApp requires each person's permission first. Messages to people who never agreed lead to blocks, and your number can be restricted."
+    ],
+    [
+      "What does it cost?",
+      "Meta charges for each delivered template message, and the rate depends on its type and the country. Tell us how many customers you have and we will quote the total."
+    ],
+    [
+      "Can customers reply?",
+      "Yes. Replies come back to you, so an offer can turn into a conversation and an order."
+    ]
+  ]
+}-->
+<section class="page-hero">
+      <div class="container">
+        <h1>{{h1}}</h1>
+        <p>NexusAI sends your offers, reminders and order updates from your business number, and shows who received and read each one.</p>
+        <div class="page-actions">
+          <a class="btn btn-whatsapp btn-lg" href="{{trial:whatsapp-page}}" target="_blank" rel="noopener" data-trial data-cta="whatsapp-page"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{#if trialLive}}Send {{limit}} messages free{{else}}Get a free demo{{/if}}</a>
+          <a class="btn btn-ghost btn-lg" href="#contact" data-project-type="whatsapp" data-cta="page-hero">Talk to us</a>
+        </div>
+      </div>
+    </section>
+{{> trial}}
+<section class="section">
+      <div class="container">
+        <header class="section-head"><h2>What businesses send</h2></header>
+        <div class="points">
+          <div><h3>Shops</h3><p>New arrivals, festival offers and back-in-stock news for regular customers.</p></div>
+          <div><h3>Clinics and hospitals</h3><p>Appointment reminders, report-ready notices and follow-up visits.</p></div>
+          <div><h3>Cafés and restaurants</h3><p>Weekend specials and table confirmations.</p></div>
+          <div><h3>Printers and service companies</h3><p>Order received, proof ready for approval, ready for pickup.</p></div>
+        </div>
+      </div>
+    </section>
+<section class="section section-alt" id="faq">
+      <div class="container faq-grid">
+        <header class="section-head"><h2>Before you start</h2></header>
+        <div class="faq-list">{{faq}}</div>
+      </div>
+    </section>
+{{> contact}}
