@@ -191,43 +191,18 @@
      With a Web3Forms key the enquiry is emailed. Without one, or when sending
      fails, WhatsApp opens with the enquiry written out, so no lead is lost.
      ========================================================================== */
-  const TEXT = {
-    en: {
-      name: 'Please tell us your name.',
-      contact: 'Enter a mobile number with 10 digits, or an email address.',
-      website: 'Enter your website address, like yourwebsite.com.',
-      projectType: 'Choose the option closest to your project.',
-      fix: 'Please check the highlighted fields.',
-      sending: 'Sending…',
-      sent: "Thanks, we have it. We'll reply within one business day.",
-      handoff: 'WhatsApp is opening with your details. Press send there to reach us.',
-      failed: "That didn't go through. Send the same details on WhatsApp instead:",
-      open: 'Open WhatsApp',
-    },
-    te: {
-      name: 'దయచేసి మీ పేరు చెప్పండి.',
-      contact: '10 అంకెల మొబైల్ నంబర్ లేదా ఈమెయిల్ ఇవ్వండి.',
-      projectType: 'మీకు దగ్గరగా ఉన్నది ఎంచుకోండి.',
-      fix: 'గుర్తించిన వివరాలను సరిచూడండి.',
-      sending: 'పంపుతోంది…',
-      sent: 'ధన్యవాదాలు, మీ వివరాలు అందాయి. ఒక పని దినంలోపు సమాధానం ఇస్తాము.',
-      handoff: 'మీ వివరాలతో WhatsApp తెరుచుకుంటోంది. అక్కడ Send నొక్కండి.',
-      failed: 'పంపడం కుదరలేదు. అవే వివరాలను WhatsApp లో పంపండి:',
-      open: 'WhatsApp తెరవండి',
-    },
-    hi: {
-      name: 'कृपया अपना नाम बताइए।',
-      contact: '10 अंकों का मोबाइल नंबर या ईमेल लिखिए।',
-      projectType: 'अपनी ज़रूरत के सबसे करीब विकल्प चुनिए।',
-      fix: 'कृपया चिह्नित जानकारी जाँचें।',
-      sending: 'भेजा जा रहा है…',
-      sent: 'धन्यवाद, आपकी जानकारी मिल गई। हम एक कामकाजी दिन के अंदर जवाब देंगे।',
-      handoff: 'आपकी जानकारी के साथ WhatsApp खुल रहा है। वहाँ Send दबाइए।',
-      failed: 'भेजा नहीं जा सका। यही जानकारी WhatsApp पर भेजिए:',
-      open: 'WhatsApp खोलें',
-    },
+  const text = {
+    name: 'Please tell us your name.',
+    contact: 'Enter a mobile number with 10 digits, or an email address.',
+    website: 'Enter your website address, like yourwebsite.com.',
+    projectType: 'Choose the option closest to your project.',
+    fix: 'Please check the highlighted fields.',
+    sending: 'Sending…',
+    sent: "Thanks, we have it. We'll reply within one business day.",
+    handoff: 'WhatsApp is opening with your details. Press send there to reach us.',
+    failed: "That didn't go through. Send the same details on WhatsApp instead:",
+    open: 'Open WhatsApp',
   };
-  const text = { ...TEXT.en, ...TEXT[document.documentElement.lang.slice(0, 2)] };
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const isPhone = (v) => /^[+\d\s().-]+$/.test(v) && /^\d{10,15}$/.test(v.replace(/\D/g, ''));

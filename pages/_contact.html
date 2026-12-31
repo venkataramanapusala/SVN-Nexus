@@ -1,20 +1,20 @@
 <section class="cta-section" id="contact" aria-labelledby="contact-title">
       <div class="container cta-grid">
         <div class="cta-copy">
-          <p class="eyebrow eyebrow-dark">{{t.contactEyebrow}}</p>
-          <h2 id="contact-title">{{t.contactTitle}}</h2>
-          <p class="cta-lead">{{t.contactLead}}</p>
+          <p class="eyebrow eyebrow-dark">Free 30-minute strategy call</p>
+          <h2 id="contact-title">Let's build a website that pays for itself</h2>
+          <p class="cta-lead">Tell us a little about your project. You'll get a reply within one business day with honest advice, a rough budget range and a clear next step, even if we're not the right fit.</p>
 
           <ol class="next-steps">
-            <li><span>1</span>{{t.step1}}</li>
-            <li><span>2</span>{{t.step2}}</li>
-            <li><span>3</span>{{t.step3}}</li>
+            <li><span>1</span>We review your current site and goals</li>
+            <li><span>2</span>We hop on a 30-minute call to map out a plan</li>
+            <li><span>3</span>You get a fixed-price proposal within 48 hours</li>
           </ol>
 
           <div class="quick-contact">
-            <a class="btn btn-whatsapp" href="{{wa:t.projectAsk}}" target="_blank" rel="noopener" data-cta="whatsapp">
+            <a class="btn btn-whatsapp" href="{{wa:projectAsk}}" target="_blank" rel="noopener" data-cta="whatsapp">
               <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              {{t.chat}}
+              Chat on WhatsApp
             </a>
             <a class="contact-line" href="mailto:svnnexussolutions@gmail.com">
               <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>svnnexussolutions@gmail.com
@@ -29,37 +29,37 @@
           <!-- Delivery: script.js. With web3formsKey set in site-config.json the enquiry is emailed;
                without it, WhatsApp opens with the enquiry already written. -->
           <form class="contact-form" id="contactForm" data-lead="enquiry" action="mailto:svnnexussolutions@gmail.com" method="post" data-key="{{formKey}}" data-whatsapp="{{whatsappNumber}}" novalidate>
-            <h3 class="form-title">{{t.formTitle}}</h3>
+            <h3 class="form-title">Tell us about your project</h3>
 
             <div class="field">
-              <label for="name">{{t.name}}</label>
+              <label for="name">Your name</label>
               <input id="name" name="name" type="text" autocomplete="name" required />
               <p class="field-error" id="name-error" aria-live="polite"></p>
             </div>
 
             <div class="field">
-              <label for="contactWay">{{t.contact}}</label>
-              <input id="contactWay" name="contact" type="text" autocomplete="tel" autocapitalize="none" spellcheck="false" placeholder="{{t.contactHint}}" required />
+              <label for="contactWay">WhatsApp number or email</label>
+              <input id="contactWay" name="contact" type="text" autocomplete="tel" autocapitalize="none" spellcheck="false" placeholder="98765 43210 or you@company.com" required />
               <p class="field-error" id="contactWay-error" aria-live="polite"></p>
             </div>
 
             <div class="field">
-              <label for="projectType">{{t.type}}</label>
+              <label for="projectType">Project type</label>
               <select id="projectType" name="projectType" required>
-                <option value="" disabled selected>{{t.choose}}</option>
-                <option value="custom-website">{{t.typeSite}}</option>
-                <option value="ecommerce">{{t.typeStore}}</option>
-                <option value="redesign">{{t.typeRedesign}}</option>
-                <option value="seo-speed">{{t.typeSeo}}</option>
-                <option value="whatsapp">{{t.typeWhatsapp}}</option>
-                <option value="other">{{t.typeOther}}</option>
+                <option value="" disabled selected>Select one</option>
+                <option value="custom-website">New custom website</option>
+                <option value="ecommerce">E-commerce store</option>
+                <option value="redesign">Website redesign</option>
+                <option value="seo-speed">SEO &amp; speed optimization</option>
+                <option value="whatsapp">WhatsApp campaigns (NexusAI)</option>
+                <option value="other">Something else (app, software, marketing)</option>
               </select>
               <p class="field-error" id="projectType-error" aria-live="polite"></p>
             </div>
 
             <div class="field">
-              <label for="message">{{t.message}}</label>
-              <textarea id="message" name="message" rows="3" placeholder="{{t.messageHint}}"></textarea>
+              <label for="message">What do you want to achieve? (optional)</label>
+              <textarea id="message" name="message" rows="3" placeholder="e.g. We need more enquiries from Google."></textarea>
             </div>
 
             <!-- Honeypot field to filter spam bots; hidden from people and screen readers. -->
@@ -69,10 +69,10 @@
             </div>
 
             <button type="submit" class="btn btn-primary btn-lg btn-block">
-              <span class="btn-label">{{t.submit}}</span>
+              <span class="btn-label">Get my free strategy call</span>
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </button>
-            <p class="form-note">{{t.note}} <a href="/privacy">{{t.privacy}}</a></p>
+            <p class="form-note">No spam, no pushy sales. We reply within one business day. <a href="/privacy">Privacy policy</a></p>
             <p class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>

@@ -29,13 +29,13 @@ If `trial.url` changes, make `assets/trial-qr.svg` again (it holds that address 
 
 ## 📄 Adding a page
 
-Create `pages/my-page.html`, starting with the same JSON comment as the other pages. It is served at `/my-page`, wrapped in `pages/_layout.html`, and added to the sitemap. Guides go in `pages/guides/` with `"kind": "guide"`. Telugu and Hindi labels are in `pages/_strings.json`.
+Create `pages/my-page.html`, starting with the same JSON comment as the other pages. It is served at `/my-page`, wrapped in `pages/_layout.html`, and added to the sitemap. Guides go in `pages/guides/` with `"kind": "guide"`.
 
 ---
 
 ## ✨ What's in the site
 
-The home page plus service pages, guides, and Telugu (`/te`) and Hindi (`/hi`) pages, in plain HTML, CSS and vanilla JS (no build step).
+The home page plus service pages and guides, in plain HTML, CSS and vanilla JS (no build step).
 
 | Section | Purpose |
 |---|---|
