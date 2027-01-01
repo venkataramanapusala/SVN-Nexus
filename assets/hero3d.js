@@ -25,9 +25,10 @@ const containers = [...document.querySelectorAll('.hero-visual')];
 
 const wideEnough = window.matchMedia('(min-width: 768px)').matches;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-// On data saver or a slow connection the still image is the hero: nothing more is downloaded.
+// On data saver or a 2G connection the still image is the hero: nothing more is downloaded.
+// "3g" is left out on purpose: browsers report it for ordinary broadband with a high delay.
 const conn = navigator.connection || {};
-const lightOnly = Boolean(conn.saveData) || /^(slow-2g|2g|3g)$/.test(conn.effectiveType || '');
+const lightOnly = Boolean(conn.saveData) || /^(slow-2g|2g)$/.test(conn.effectiveType || '');
 
 function webglAvailable() {
   try {
