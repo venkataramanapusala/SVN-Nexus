@@ -7,6 +7,7 @@ A modern, fully responsive business website for **SVN Nexus Private Limited**, a
 ## 🚀 How to Run Locally
 
 ```bash
+npm install    # first time only
 npm start      # then open http://localhost:8080
 ```
 The pages are put together by `render.js`, so opening `index.html` directly shows unfilled `{{...}}` markers.
@@ -24,8 +25,21 @@ Everything in this file is public on the site. A section whose values are empty 
 | `clientStories` | `{ client, quote, person, role, result, image, url }`. Shown once a story has a quote or a result. Use the client's real words, with permission. |
 | `address`, `googleBusinessProfileUrl` | Footer and local business data for Google. |
 | `trial.mode` | `auto` asks the NexusAI API every 5 minutes if the free trial is open and switches every trial button by itself. While closed, they open WhatsApp and ask for a demo. `on` and `off` force it. |
+| `chat.mode` | `preview`: the chat assistant shows only after opening the site with `?chat=preview`. `on` shows it to everyone, `off` removes it. |
+| `chat.model`, `chat.repliesPerDay` | The Claude model that answers, and the most answers per day for all visitors together. |
 
 If `trial.url` changes, make `assets/trial-qr.svg` again (it holds that address plus `?utm_source=svnnexus.com&utm_medium=qr`).
+
+## 💬 Chat assistant
+
+Answers questions about SVN Nexus only, and politely declines everything else.
+
+- **What it knows:** `chat-knowledge.md`, plus packages, prices and trial status from `site-config.json`. Edit that file to change an answer.
+- **Turning it on:** add `ANTHROPIC_API_KEY` in Azure Portal > App Services > svnnexus > Settings > Environment variables. Never put the key in this repository. Without it the chat does not appear.
+- **Limits:** 20 questions per visitor in 10 minutes, 60 a day, 20 per conversation (`chat-api.js`), and `chat.repliesPerDay` overall. Set a monthly spend limit in the Claude Console as well.
+- **Prices:** a reply naming an amount that is not in our facts is replaced before the visitor sees it.
+- **Leads:** the form in the chat is sent like the other forms (Web3Forms, or WhatsApp while there is no key).
+- **Tests:** `npm test` checks limits and safeguards. `ANTHROPIC_API_KEY=... node tests/chat-answers.js` asks the real assistant 20 on-topic, off-topic and trick questions; run it after changing the rules, the facts or the model.
 
 ## 📄 Adding a page
 
@@ -81,6 +95,8 @@ site-config.json  Keys, prices, client stories, address
 style.css      Design system and all styles
 script.js      Header, mobile menu, scroll reveal, form validation and delivery
 server.js      Static server for Azure App Service
+chat-api.js    The chat assistant's rules, limits and calls to Claude (/api/chat)
+chat-knowledge.md  What the assistant knows
 makeover-api.js  Reads a visitor's web page for the 3D preview (/api/makeover)
 assets/        Favicon, logo, OG image, case study images
 robots.txt

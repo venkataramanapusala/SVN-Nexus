@@ -14,6 +14,7 @@ const zlib = require('zlib');
 const crypto = require('crypto');
 const { createMakeover } = require('./makeover-api.js');
 const { createSite, watchTrial } = require('./render.js');
+const { createChat } = require('./chat-api.js');
 const config = require('./site-config.json');
 
 const PORT = process.env.PORT || 8080;
@@ -88,8 +89,9 @@ function compressed(file, etag, content, encoding) {
 }
 
 const makeover = createMakeover(); // website makeover preview: /api/makeover
-const site = createSite(ROOT, config, BUILD_ID); // index.html and pages/
 const trial = watchTrial(config.trial);
+const chat = createChat(ROOT, config, trial); // chat assistant: /api/chat
+const site = createSite(ROOT, config, BUILD_ID, { chatLive: chat.live }); // index.html and pages/
 
 // The only files on disk that visitors can request.
 const isPublicFile = (p) => p === '/style.css' || p === '/script.js' || p === '/robots.txt' || p.startsWith('/assets/');
@@ -124,7 +126,7 @@ function send(req, res, { status = 200, ext, content, cache, key }) {
 }
 
 const server = http.createServer((req, res) => {
-  if (makeover.handle(req, res)) return;
+  if (makeover.handle(req, res) || chat.handle(req, res)) return;
 
   const [rawPath, query = ''] = req.url.split('?');
   let requested;

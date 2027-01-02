@@ -1,7 +1,11 @@
 <!-- Floating quick-chat button; on phones it shares a bar with the free trial -->
   <div class="quick-bar" id="quickBar">
     <a class="btn btn-primary quick-trial" href="{{trial:phone-bar}}" target="_blank" rel="noopener" data-trial data-cta="phone-bar">{{#if trialLive}}Try WhatsApp free{{else}}Free WhatsApp demo{{/if}}</a>
+    {{#if chatLive}}<button type="button" class="chat-launch" id="chatOpen" aria-haspopup="dialog" aria-controls="chat" aria-expanded="false" aria-label="Ask a question" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Ask a question</span>
+    </button>{{/if}}
     <a class="chat-fab" href="{{wa:projectAsk}}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-cta="whatsapp-fab">
       <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
     </a>
   </div>
+  {{> chat}}

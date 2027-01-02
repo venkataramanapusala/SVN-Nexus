@@ -4,11 +4,15 @@
   "description": "Static company website for SVN Nexus Private Limited, served via a minimal Node HTTP server on Azure App Service.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test tests/chat.test.js"
   },
   "engines": {
     "node": ">=18.0.0"
   },
   "license": "UNLICENSED",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
+  }
 }

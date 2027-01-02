@@ -274,7 +274,7 @@
       const details = { Name: val('name'), Contact: val('contact'), Website: val('website'), Project: project, Message: val('message') };
       for (const k of Object.keys(details)) if (!details[k]) delete details[k];
 
-      const intro = kind === 'enquiry' ? 'Hi SVN Nexus, I have an enquiry.' : 'Hi SVN Nexus, please check my website for free.';
+      const intro = { enquiry: 'Hi SVN Nexus, I have an enquiry.', chat: 'Hi SVN Nexus, I was talking to your website assistant.' }[kind] || 'Hi SVN Nexus, please check my website for free.';
       const waLink = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent([intro, '', ...Object.entries(details).map(([k, v]) => `${k}: ${v}`)].join('\n'))}`;
 
       if (!form.dataset.key) {
