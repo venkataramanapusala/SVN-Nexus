@@ -10,6 +10,12 @@
     "limit": 5
   },
 
+  "chat": {
+    "mode": "preview",
+    "model": "claude-opus-5-6",
+    "repliesPerDay": 300
+  },
+
   "web3formsKey": "",
   "ga4Id": "",
   "searchConsoleToken": "",

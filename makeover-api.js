@@ -296,6 +296,12 @@ function parsePage(html, base) {
   };
 }
 
+/** The visitor's address, for rate limits. Azure's front end appends the real one as the last entry. */
+function visitorAddress(req) {
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim().replace(/^(\d+\.\d+\.\d+\.\d+):\d+$/, '$1');
+  return fwd || req.socket.remoteAddress || '';
+}
+
 /** Runs parsePage off the main thread, with a hard time and memory limit. */
 function parseInWorker(html, url) {
   return new Promise((resolve, reject) => {
@@ -459,9 +465,7 @@ function createMakeover({ isAllowedAddress = isPublicAddress, lookup = dns.looku
   /* ---------- Rate limit (per visitor) ---------- */
   const visits = new Map();
   function limited(req) {
-    // Azure's front end appends the real client address as the last entry.
-    const fwd = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim().replace(/^(\d+\.\d+\.\d+\.\d+):\d+$/, '$1');
-    const who = fwd || req.socket.remoteAddress || '';
+    const who = visitorAddress(req);
     const now = Date.now();
     if (visits.size > 5000) for (const [k, v] of visits) if (now - v.start > RATE_WINDOW) visits.delete(k);
     const v = visits.get(who);
@@ -532,4 +536,4 @@ if (!isMainThread && workerData && typeof workerData.html === 'string') {
   parentPort.postMessage(parsePage(workerData.html, new URL(workerData.url)));
 }
 
-module.exports = { createMakeover, isPublicAddress, normalizeUrl, parsePage };
+module.exports = { createMakeover, isPublicAddress, normalizeUrl, parsePage, visitorAddress };

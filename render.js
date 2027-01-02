@@ -19,7 +19,7 @@ const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
 const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 
-function createSite(root, config, version) {
+function createSite(root, config, version, { chatLive = false } = {}) {
   const dir = path.join(root, 'pages');
   const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
   const partials = {};
@@ -113,6 +113,8 @@ function createSite(root, config, version) {
     formKey: esc(config.web3formsKey),
     whatsappNumber: esc(config.whatsapp),
     hasAnalytics: Boolean(config.ga4Id),
+    chatLive,
+    chatPreview: config.chat.mode === 'preview' ? 'true' : 'false',
     schemaAddress: json(address),
     schemaSameAs: config.googleBusinessProfileUrl ? `"sameAs": ${json([config.googleBusinessProfileUrl])},` : '',
     addressLine: esc([config.address.street, 'Hyderabad, Telangana', config.address.postalCode].filter(Boolean).join(', ') + ', India'),

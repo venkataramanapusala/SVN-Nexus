@@ -1,0 +1,48 @@
+{{#if chatLive}}<!-- Chat assistant. assets/chat.js opens it; answers come from chat-api.js. The contact form is sent by script.js like the others. -->
+  <section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" data-preview="{{chatPreview}}" hidden>
+    <header class="chat-head">
+      <div>
+        <h2 id="chat-title">Ask SVN Nexus</h2>
+        <p>AI assistant for our services and prices</p>
+      </div>
+      <button type="button" class="chat-close" id="chatClose" aria-label="Close chat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" tabindex="0" aria-label="Conversation">
+      <p class="chat-msg is-bot">Hi! Ask me about websites, online stores, WhatsApp or chatbots for your business.</p>
+      <div class="chat-starters" id="chatStarters">
+        <button type="button">How much does a website cost?</button>
+        <button type="button">Can you set up WhatsApp for me?</button>
+        <button type="button">Can you build a chatbot for me?</button>
+        <button type="button">How long does it take?</button>
+      </div>
+      <form class="chat-lead" id="chatLead" data-lead="chat" action="mailto:svnnexussolutions@gmail.com" method="post" data-key="{{formKey}}" data-whatsapp="{{whatsappNumber}}" novalidate hidden>
+        <h3>Talk to our team</h3>
+        <div class="field">
+          <label for="chatName">Your name</label>
+          <input id="chatName" name="name" type="text" autocomplete="name" required />
+          <p class="field-error" id="chatName-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="chatContact">WhatsApp number or email</label>
+          <input id="chatContact" name="contact" type="text" autocomplete="tel" autocapitalize="none" spellcheck="false" required />
+          <p class="field-error" id="chatContact-error" aria-live="polite"></p>
+        </div>
+        <textarea id="chatMessage" name="message" hidden></textarea>
+        <div class="hp" aria-hidden="true">
+          <label for="chat_company_website">Leave this empty</label>
+          <input id="chat_company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block"><span class="btn-label">Send my details</span></button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <form class="chat-ask" id="chatAsk">
+      <label class="sr-only" for="chatInput">Your question</label>
+      <textarea id="chatInput" rows="1" maxlength="600" placeholder="Type your question" enterkeyhint="send"></textarea>
+      <button type="submit" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+    </form>
+    <p class="chat-foot"><button type="button" id="chatHuman">Talk to a person</button><span>AI can make mistakes. <a href="/privacy">Privacy</a></span></p>
+  </section>
+  <script src="/assets/chat.js?v={{V}}" defer></script>{{/if}}
